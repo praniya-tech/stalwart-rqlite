@@ -1,0 +1,139 @@
+# 3-node stalwart-rqlite test cluster.
+#
+# Each "node" is a network namespace owned by netN (a netshoot container,
+# which also provides iptables/tc for fault injection). rqliteN, stalwartN
+# and sidecarN all join that namespace, so Stalwart reaches its local
+# rqlited on 127.0.0.1:4001 and its sidecar on 127.0.0.1:9000, exactly as
+# on a real host. Killing rqliteN alone simulates "rqlited down on a node";
+# iptables in netN simulates network blips and partitions of the whole node.
+
+name: rqlite-lab
+
+x-net: &net
+  image: docker.io/nicolaka/netshoot:latest
+  command: ["sleep", "infinity"]
+  cap_add: [NET_ADMIN]
+  init: true
+
+x-rqlite: &rqlite
+  image: docker.io/rqlite/rqlite:10.10.2
+  restart: "no"
+
+x-stalwart: &stalwart
+  build:
+    context: .
+    dockerfile: Dockerfile.stalwart
+  image: stalwart-rqlite:test
+  restart: "no"
+  profiles: ["stalwart"]
+  environment: &stalwart-env
+    STALWART_RECOVERY_ADMIN: "admin:${ADMIN_SECRET:-lab-admin-secret}"
+
+x-sidecar: &sidecar
+  build: ./sidecar
+  image: stalwart-rqlite-sidecar:test
+  cap_add: [NET_ADMIN]
+  environment: &sidecar-env
+    LISTEN: "127.0.0.1:9000"
+    VIP: "172.30.0.100/24"
+    EVENT_LOG: /state/events.jsonl
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+services:
+  # Shared in-memory store + cluster coordinator (Redis pub/sub)
+  valkey:
+    image: docker.io/valkey/valkey:8-alpine
+    networks:
+      lab:
+        ipv4_address: 172.30.0.5
+
+  # ---------------------------------------------------------------- node 1
+  net1:
+    <<: *net
+    hostname: node1
+    networks:
+      lab:
+        ipv4_address: 172.30.0.11
+  rqlite1:
+    <<: *rqlite
+    network_mode: service:net1
+    command: >-
+      -node-id 1 -http-adv-addr 172.30.0.11:4001 -raft-adv-addr 172.30.0.11:4002
+      -bootstrap-expect 3 -join 172.30.0.11:4002,172.30.0.12:4002,172.30.0.13:4002
+      ${RQLITE_RAFT_FLAGS:-}
+    volumes: [rqlite1:/rqlite/file]
+  stalwart1:
+    <<: *stalwart
+    network_mode: service:net1
+    environment:
+      <<: *stalwart-env
+      STALWART_HOSTNAME: node1.example.com
+    volumes: [./state/node1:/etc/stalwart]
+  sidecar1:
+    <<: *sidecar
+    network_mode: service:net1
+    volumes: [./state/sidecar1:/state]
+
+  # ---------------------------------------------------------------- node 2
+  net2:
+    <<: *net
+    hostname: node2
+    networks:
+      lab:
+        ipv4_address: 172.30.0.12
+  rqlite2:
+    <<: *rqlite
+    network_mode: service:net2
+    command: >-
+      -node-id 2 -http-adv-addr 172.30.0.12:4001 -raft-adv-addr 172.30.0.12:4002
+      -bootstrap-expect 3 -join 172.30.0.11:4002,172.30.0.12:4002,172.30.0.13:4002
+      ${RQLITE_RAFT_FLAGS:-}
+    volumes: [rqlite2:/rqlite/file]
+  stalwart2:
+    <<: *stalwart
+    network_mode: service:net2
+    environment:
+      <<: *stalwart-env
+      STALWART_HOSTNAME: node2.example.com
+    volumes: [./state/node2:/etc/stalwart]
+  sidecar2:
+    <<: *sidecar
+    network_mode: service:net2
+    volumes: [./state/sidecar2:/state]
+
+  # ---------------------------------------------------------------- node 3
+  net3:
+    <<: *net
+    hostname: node3
+    networks:
+      lab:
+        ipv4_address: 172.30.0.13
+  rqlite3:
+    <<: *rqlite
+    network_mode: service:net3
+    command: >-
+      -node-id 3 -http-adv-addr 172.30.0.13:4001 -raft-adv-addr 172.30.0.13:4002
+      -bootstrap-expect 3 -join 172.30.0.11:4002,172.30.0.12:4002,172.30.0.13:4002
+      ${RQLITE_RAFT_FLAGS:-}
+    volumes: [rqlite3:/rqlite/file]
+  stalwart3:
+    <<: *stalwart
+    network_mode: service:net3
+    environment:
+      <<: *stalwart-env
+      STALWART_HOSTNAME: node3.example.com
+    volumes: [./state/node3:/etc/stalwart]
+  sidecar3:
+    <<: *sidecar
+    network_mode: service:net3
+    volumes: [./state/sidecar3:/state]
+
+volumes:
+  rqlite1:
+  rqlite2:
+  rqlite3:

@@ -148,7 +148,8 @@ pub struct AssignedIdsMark {
     feature = "postgres",
     feature = "mysql",
     feature = "foundation",
-    feature = "sqlite"
+    feature = "sqlite",
+    feature = "rqlite"
 ))]
 pub(crate) use commit_limits::{MAX_COMMIT_ATTEMPTS, MAX_COMMIT_TIME};
 
@@ -157,7 +158,8 @@ pub(crate) use commit_limits::{MAX_COMMIT_ATTEMPTS, MAX_COMMIT_TIME};
     feature = "postgres",
     feature = "mysql",
     feature = "foundation",
-    feature = "sqlite"
+    feature = "sqlite",
+    feature = "rqlite"
 ))]
 pub(crate) use commit_limits::commit_backoff;
 
@@ -165,7 +167,8 @@ pub(crate) use commit_limits::commit_backoff;
     feature = "rocks",
     feature = "postgres",
     feature = "mysql",
-    feature = "foundation"
+    feature = "foundation",
+    feature = "rqlite"
 ))]
 pub(crate) use commit_limits::exhausted;
 
@@ -176,7 +179,8 @@ pub(crate) use commit_limits::exhausted;
         feature = "postgres",
         feature = "mysql",
         feature = "foundation",
-        feature = "sqlite"
+        feature = "sqlite",
+        feature = "rqlite"
     )
 ))]
 pub(crate) use commit_limits::record_retry;
@@ -195,7 +199,8 @@ pub(crate) use new_key::{NewKeyAsserts, insert_follows};
     feature = "postgres",
     feature = "mysql",
     feature = "foundation",
-    feature = "sqlite"
+    feature = "sqlite",
+    feature = "rqlite"
 ))]
 #[cfg_attr(stalwart_tests, path = ".")]
 mod commit_limits {
@@ -242,7 +247,8 @@ mod commit_limits {
         feature = "rocks",
         feature = "postgres",
         feature = "mysql",
-        feature = "foundation"
+        feature = "foundation",
+        feature = "rqlite"
     ))]
     pub(crate) fn exhausted(err: trc::Error, retry_count: u32) -> trc::Error {
         err.ctx(trc::Key::Attempt, retry_count + 1)

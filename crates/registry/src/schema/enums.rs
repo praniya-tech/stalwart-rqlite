@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 #[repr(u16)]
@@ -693,6 +694,7 @@ pub enum DataStoreType {
     FoundationDb = 2,
     PostgreSql = 3,
     MySql = 4,
+    Rqlite = 5,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]

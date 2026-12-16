@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 use crate::schema::prelude::*;
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -2322,4 +2323,9 @@ pub enum Property {
     ZoneIpV4 = 112,
     ZoneIpV6 = 113,
     ZoomAccountId = 1472,
+    ReadConsistency = 1480,
+    LeaderNotifyUrl = 1481,
+    LeaderNotifyAuth = 1482,
+    LeaderDebounce = 1483,
+    LeaderResendInterval = 1484,
 }

@@ -370,6 +370,8 @@ pub struct LookupStores {
 pub enum Store {
     #[cfg(feature = "sqlite")]
     SQLite(Arc<backend::sqlite::SqliteStore>),
+    #[cfg(feature = "rqlite")]
+    Rqlite(Arc<backend::rqlite::RqliteStore>),
     #[cfg(feature = "foundation")]
     FoundationDb(Arc<backend::foundationdb::FdbStore>),
     #[cfg(feature = "postgres")]
@@ -939,6 +941,8 @@ impl Store {
         match (self, other) {
             #[cfg(feature = "sqlite")]
             (Store::SQLite(a), Store::SQLite(b)) => Arc::ptr_eq(a, b),
+            #[cfg(feature = "rqlite")]
+            (Store::Rqlite(a), Store::Rqlite(b)) => Arc::ptr_eq(a, b),
             #[cfg(feature = "foundation")]
             (Store::FoundationDb(a), Store::FoundationDb(b)) => Arc::ptr_eq(a, b),
             #[cfg(feature = "postgres")]
@@ -960,6 +964,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Store::SQLite(_) => true,
+            #[cfg(feature = "rqlite")]
+            Store::Rqlite(_) => true,
             #[cfg(feature = "postgres")]
             Store::PostgreSQL(_) => true,
             #[cfg(feature = "mysql")]
@@ -1053,6 +1059,8 @@ impl std::fmt::Debug for Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(_) => f.debug_tuple("SQLite").finish(),
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(_) => f.debug_tuple("Rqlite").finish(),
             #[cfg(feature = "foundation")]
             Self::FoundationDb(_) => f.debug_tuple("FoundationDb").finish(),
             #[cfg(feature = "postgres")]

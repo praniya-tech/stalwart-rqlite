@@ -44,6 +44,8 @@ impl Store {
             DataStore::MySql(store) => crate::backend::mysql::MysqlStore::open(store).await,
             #[cfg(feature = "sqlite")]
             DataStore::Sqlite(store) => crate::backend::sqlite::SqliteStore::open(store),
+            #[cfg(feature = "rqlite")]
+            DataStore::Rqlite(store) => crate::backend::rqlite::RqliteStore::open(store).await,
             _ => Err("Binary was not compiled with the selected data store backend".to_string()),
         }
     }

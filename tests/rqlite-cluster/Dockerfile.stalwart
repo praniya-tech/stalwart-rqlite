@@ -1,0 +1,13 @@
+# Runtime image for the test cluster. The binary is built separately
+# (see cluster.sh build) and copied into ./bin/stalwart first.
+FROM docker.io/library/debian:trixie-slim
+RUN export DEBIAN_FRONTEND=noninteractive && \
+    apt-get update && \
+    apt-get install -yq --no-install-recommends ca-certificates curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /etc/stalwart /var/lib/stalwart /var/log/stalwart
+COPY bin/stalwart /usr/local/bin/stalwart
+RUN chmod 0755 /usr/local/bin/stalwart
+WORKDIR /var/lib/stalwart
+ENTRYPOINT ["/usr/local/bin/stalwart"]
+CMD ["--config", "/etc/stalwart/config.json"]

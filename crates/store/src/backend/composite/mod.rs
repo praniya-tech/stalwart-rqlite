@@ -64,6 +64,8 @@ impl BlobStore {
         match self {
             #[cfg(feature = "sqlite")]
             BlobStore::Store(Store::SQLite(_)) => true,
+            #[cfg(feature = "rqlite")]
+            BlobStore::Store(Store::Rqlite(_)) => true,
             #[cfg(feature = "rocks")]
             BlobStore::Store(Store::RocksDb(_)) => true,
             #[cfg(feature = "s3")]

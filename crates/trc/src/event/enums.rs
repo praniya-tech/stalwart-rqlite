@@ -6,7 +6,7 @@
 
 // This file is auto-generated. Do not edit directly.
 
-pub const TOTAL_EVENT_COUNT: usize = 693;
+pub const TOTAL_EVENT_COUNT: usize = 696;
 pub const TOTAL_METRIC_COUNT: usize = 402;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -182,6 +182,8 @@ pub enum ClusterEvent {
     MessageSkipped = 42,
     MessageInvalid = 44,
     NodeIdRenewed = 259,
+    LeaderChanged = 694,
+    LeaderNotifyFailed = 695,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -910,6 +912,7 @@ pub enum StoreEvent {
     PostgresqlError = 510,
     RocksdbError = 512,
     SqliteError = 515,
+    RqliteError = 693,
     LdapError = 503,
     ElasticsearchError = 499,
     MeilisearchError = 573,

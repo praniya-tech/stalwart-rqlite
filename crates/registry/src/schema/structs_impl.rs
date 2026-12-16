@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 use crate::schema::prelude::*;
 
@@ -23597,6 +23598,7 @@ impl ObjectImpl for DataStore {
             DataStore::FoundationDb(inner) => inner.validate(errors),
             DataStore::PostgreSql(inner) => inner.validate(errors),
             DataStore::MySql(inner) => inner.validate(errors),
+            DataStore::Rqlite(inner) => inner.validate(errors),
         }
     }
 
@@ -23611,6 +23613,7 @@ impl ObjectImpl for DataStore {
             DataStore::FoundationDb(inner) => inner.validate_inline_secrets(errors),
             DataStore::PostgreSql(inner) => inner.validate_inline_secrets(errors),
             DataStore::MySql(inner) => inner.validate_inline_secrets(errors),
+            DataStore::Rqlite(inner) => inner.validate_inline_secrets(errors),
             _ => {}
         }
     }
@@ -23666,6 +23669,13 @@ impl IntoValue for DataStore {
                     .insert_unchecked(Property::Type, JmapValue::Str("MySql".into()));
                 obj
             }
+            DataStore::Rqlite(obj) => {
+                let mut obj = obj.into_value_with(opts);
+                obj.as_object_mut()
+                    .unwrap()
+                    .insert_unchecked(Property::Type, JmapValue::Str("Rqlite".into()));
+                obj
+            }
         }
     }
 }
@@ -23683,6 +23693,7 @@ impl RegistryJsonPatch for DataStore {
                 DataStoreType::FoundationDb => *self = DataStore::FoundationDb(Default::default()),
                 DataStoreType::PostgreSql => *self = DataStore::PostgreSql(Default::default()),
                 DataStoreType::MySql => *self = DataStore::MySql(Default::default()),
+                DataStoreType::Rqlite => *self = DataStore::Rqlite(Default::default()),
             }
         }
         match self {
@@ -23691,6 +23702,7 @@ impl RegistryJsonPatch for DataStore {
             DataStore::FoundationDb(inner) => inner.patch(pointer, value),
             DataStore::PostgreSql(inner) => inner.patch(pointer, value),
             DataStore::MySql(inner) => inner.patch(pointer, value),
+            DataStore::Rqlite(inner) => inner.patch(pointer, value),
         }
     }
 }
@@ -23703,6 +23715,7 @@ impl DataStore {
             DataStore::FoundationDb(_) => DataStoreType::FoundationDb,
             DataStore::PostgreSql(_) => DataStoreType::PostgreSql,
             DataStore::MySql(_) => DataStoreType::MySql,
+            DataStore::Rqlite(_) => DataStoreType::Rqlite,
         }
     }
 }
@@ -90101,6 +90114,207 @@ impl RegistryJsonPropertyPatch for SqliteStore {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::PoolWorkers) => self.pool_workers.patch(pointer, value),
             Some(Property::PoolMaxConnections) => self.pool_max_connections.patch(pointer, value),
+            Some(Property::Type) => Ok(MaybeUnpatched::Unpatched {
+                property: Property::Type,
+                value,
+            }),
+            _ => Err(PatchError::new(pointer, "Invalid property")),
+        }
+    }
+}
+
+impl RqliteStore {
+    fn validate(&self, errors: &mut Vec<ValidationError>) -> bool {
+        let neb = errors.len();
+        let value = &self.urls;
+        if value.is_empty() {
+            errors.push(ValidationError::required(Property::Urls));
+        }
+        for value in value.iter() {
+            if value.is_empty() {
+                errors.push(ValidationError::required(Property::Urls));
+            }
+        }
+        if let Some(value) = &self.auth_username {
+            if value.is_empty() {
+                errors.push(ValidationError::required(Property::AuthUsername));
+            }
+        }
+        let value = &self.auth_secret;
+        value.validate(errors);
+        if let Some(value) = &self.response_timeout {
+            if !value.is_valid() {
+                errors.push(ValidationError::invalid(Property::ResponseTimeout, value));
+            }
+            if *value > Duration::from_millis(3600000) {
+                errors.push(ValidationError::max_value(Property::ResponseTimeout, 3600000));
+            }
+            if *value < Duration::from_millis(100) {
+                errors.push(ValidationError::min_value(Property::ResponseTimeout, 100));
+            }
+        }
+        if let Some(value) = &self.read_consistency {
+            if !matches!(
+                value.as_str(),
+                "none" | "weak" | "linearizable" | "strong" | "auto"
+            ) {
+                errors.push(ValidationError::invalid(Property::ReadConsistency, value));
+            }
+        }
+        if let Some(value) = &self.leader_notify_url {
+            if value.is_empty() {
+                errors.push(ValidationError::required(Property::LeaderNotifyUrl));
+            }
+        }
+        if let Some(value) = &self.leader_notify_auth {
+            if value.is_empty() {
+                errors.push(ValidationError::required(Property::LeaderNotifyAuth));
+            }
+        }
+        if let Some(value) = &self.poll_interval {
+            if !value.is_valid() {
+                errors.push(ValidationError::invalid(Property::PollInterval, value));
+            }
+            if *value > Duration::from_millis(60000) {
+                errors.push(ValidationError::max_value(Property::PollInterval, 60000));
+            }
+            if *value < Duration::from_millis(50) {
+                errors.push(ValidationError::min_value(Property::PollInterval, 50));
+            }
+        }
+        if let Some(value) = &self.leader_debounce {
+            if !value.is_valid() {
+                errors.push(ValidationError::invalid(Property::LeaderDebounce, value));
+            }
+            if *value > Duration::from_millis(600000) {
+                errors.push(ValidationError::max_value(Property::LeaderDebounce, 600000));
+            }
+            if *value < Duration::from_millis(0) {
+                errors.push(ValidationError::min_value(Property::LeaderDebounce, 0));
+            }
+        }
+        if let Some(value) = &self.leader_resend_interval {
+            if !value.is_valid() {
+                errors.push(ValidationError::invalid(Property::LeaderResendInterval, value));
+            }
+            if *value > Duration::from_millis(86400000) {
+                errors.push(ValidationError::max_value(Property::LeaderResendInterval, 86400000));
+            }
+            if *value < Duration::from_millis(1000) {
+                errors.push(ValidationError::min_value(Property::LeaderResendInterval, 1000));
+            }
+        }
+        errors.len() == neb
+    }
+
+    // SPDX-SnippetBegin
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-License-Identifier: LicenseRef-SEL
+    #[cfg(feature = "enterprise")]
+    fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
+        if let Some(source) = self.auth_secret.external_source() {
+            errors.push(ValidationError::invalid(Property::AuthSecret, source));
+        }
+    }
+
+    // SPDX-SnippetEnd
+}
+
+impl Default for RqliteStore {
+    fn default() -> Self {
+        Self {
+            urls: Map::new(vec!["http://127.0.0.1:4001".to_string()]),
+            auth_username: Default::default(),
+            auth_secret: Default::default(),
+            allow_invalid_certs: false,
+            response_timeout: Some(Duration::from_millis(30000)),
+            read_consistency: Some("weak".to_string()),
+            leader_notify_url: Default::default(),
+            leader_notify_auth: Default::default(),
+            poll_interval: Some(Duration::from_millis(500)),
+            leader_debounce: Some(Duration::from_millis(3000)),
+            leader_resend_interval: Some(Duration::from_millis(30000)),
+        }
+    }
+}
+
+impl IntoValue for RqliteStore {
+    fn into_value(self) -> JmapValue<'static> {
+        self.into_value_with(ValueOptions::default())
+    }
+
+    fn into_value_with(self, opts: ValueOptions) -> JmapValue<'static> {
+        let mut map = jmap_tools::Map::with_capacity(12);
+        map.insert_unchecked(Property::Urls, self.urls.into_value_with(opts));
+        map.insert_unchecked(
+            Property::AuthUsername,
+            self.auth_username.into_value_with(opts),
+        );
+        map.insert_unchecked(Property::AuthSecret, self.auth_secret.into_value_with(opts));
+        map.insert_unchecked(
+            Property::AllowInvalidCerts,
+            self.allow_invalid_certs.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::ResponseTimeout,
+            self.response_timeout.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::ReadConsistency,
+            self.read_consistency.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::LeaderNotifyUrl,
+            self.leader_notify_url.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::LeaderNotifyAuth,
+            self.leader_notify_auth.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::PollInterval,
+            self.poll_interval.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::LeaderDebounce,
+            self.leader_debounce.into_value_with(opts),
+        );
+        map.insert_unchecked(
+            Property::LeaderResendInterval,
+            self.leader_resend_interval.into_value_with(opts),
+        );
+        JmapValue::Object(map)
+    }
+}
+
+impl RegistryJsonPropertyPatch for RqliteStore {
+    fn patch_property<'x>(
+        &mut self,
+        mut pointer: JsonPointerPatch<'_>,
+        value: JmapValue<'x>,
+    ) -> PatchResult<'x> {
+        match pointer.next_property() {
+            Some(Property::Urls) => self
+                .urls
+                .patch(pointer.with_validators(&[StringValidator::Trim]), value),
+            Some(Property::AuthUsername) => self
+                .auth_username
+                .patch(pointer.with_validators(&[StringValidator::Trim]), value),
+            Some(Property::AuthSecret) => self.auth_secret.patch(pointer, value),
+            Some(Property::AllowInvalidCerts) => self.allow_invalid_certs.patch(pointer, value),
+            Some(Property::ResponseTimeout) => self.response_timeout.patch(pointer, value),
+            Some(Property::ReadConsistency) => self
+                .read_consistency
+                .patch(pointer.with_validators(&[StringValidator::Trim]), value),
+            Some(Property::LeaderNotifyUrl) => self
+                .leader_notify_url
+                .patch(pointer.with_validators(&[StringValidator::Trim]), value),
+            Some(Property::LeaderNotifyAuth) => self.leader_notify_auth.patch(pointer, value),
+            Some(Property::PollInterval) => self.poll_interval.patch(pointer, value),
+            Some(Property::LeaderDebounce) => self.leader_debounce.patch(pointer, value),
+            Some(Property::LeaderResendInterval) => {
+                self.leader_resend_interval.patch(pointer, value)
+            }
             Some(Property::Type) => Ok(MaybeUnpatched::Unpatched {
                 property: Property::Type,
                 value,

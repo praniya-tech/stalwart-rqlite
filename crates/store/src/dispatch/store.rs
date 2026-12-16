@@ -24,6 +24,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.get_value(key).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.get_value(key).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.get_value(key).await,
             #[cfg(feature = "postgres")]
@@ -55,6 +57,8 @@ impl Store {
         let result = match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.get_value(key).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.get_value(key).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.get_value(key).await,
             #[cfg(feature = "postgres")]
@@ -117,6 +121,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.key_exists(key).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.key_exists(key).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.key_exists(key).await,
             #[cfg(feature = "postgres")]
@@ -160,6 +166,8 @@ impl Store {
         let result = match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.iterate(params, cb).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.iterate(params, cb).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.iterate(params, cb).await,
             #[cfg(feature = "postgres")]
@@ -231,6 +239,8 @@ impl Store {
         let result = match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.iterate_many(ranges, cb).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.iterate_many(ranges, cb).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.iterate_many(ranges, cb).await,
             #[cfg(feature = "postgres")]
@@ -277,6 +287,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.get_counter(key).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.get_counter(key).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.get_counter(key).await,
             #[cfg(feature = "postgres")]
@@ -307,6 +319,8 @@ impl Store {
         let result = match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.sql_query(query, &params).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.sql_query(query, &params).await,
             #[cfg(feature = "postgres")]
             Self::PostgreSQL(store) => store.sql_query(query, &params).await,
             #[cfg(feature = "mysql")]
@@ -359,6 +373,8 @@ impl Store {
         let result = match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.write(batch, assigned_ids).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.write(batch, assigned_ids).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.write(batch, assigned_ids).await,
             #[cfg(feature = "postgres")]
@@ -393,6 +409,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.purge_store().await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.purge_store().await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.purge_store().await,
             #[cfg(feature = "postgres")]
@@ -420,6 +438,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.delete_range(from, to).await,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.delete_range(from, to).await,
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => store.delete_range(from, to).await,
             #[cfg(feature = "postgres")]
@@ -507,6 +527,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(store) => store.create_tables(),
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(store) => store.create_tables().await,
             #[cfg(feature = "postgres")]
             Self::PostgreSQL(store) => store.create_storage_tables().await,
             #[cfg(feature = "mysql")]

@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 use crate::schema::prelude::*;
 
@@ -3720,6 +3721,7 @@ impl EnumImpl for DataStoreType {
             b"FoundationDb" => DataStoreType::FoundationDb,
             b"PostgreSql" => DataStoreType::PostgreSql,
             b"MySql" => DataStoreType::MySql,
+            b"Rqlite" => DataStoreType::Rqlite,
         }
         .copied()
     }
@@ -3731,6 +3733,7 @@ impl EnumImpl for DataStoreType {
             DataStoreType::FoundationDb => "FoundationDb",
             DataStoreType::PostgreSql => "PostgreSql",
             DataStoreType::MySql => "MySql",
+            DataStoreType::Rqlite => "Rqlite",
         }
     }
 
@@ -3745,11 +3748,12 @@ impl EnumImpl for DataStoreType {
             2 => Some(DataStoreType::FoundationDb),
             3 => Some(DataStoreType::PostgreSql),
             4 => Some(DataStoreType::MySql),
+            5 => Some(DataStoreType::Rqlite),
             _ => None,
         }
     }
 
-    const COUNT: usize = 5;
+    const COUNT: usize = 6;
 }
 
 impl serde::Serialize for DataStoreType {

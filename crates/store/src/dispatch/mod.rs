@@ -56,6 +56,8 @@ impl Store {
         match self {
             #[cfg(feature = "sqlite")]
             Self::SQLite(_) => "sqlite",
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(_) => "rqlite",
             #[cfg(feature = "foundation")]
             Self::FoundationDb(_) => "foundationdb",
             #[cfg(feature = "postgres")]
@@ -79,6 +81,8 @@ impl Store {
         match self {
             #[cfg(feature = "postgres")]
             Self::PostgreSQL(_) => POINT_SCAN_GAP,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(_) => POINT_SCAN_GAP,
             #[cfg(feature = "mysql")]
             Self::MySQL(_) => POINT_SCAN_GAP,
             #[cfg(feature = "rocks")]
@@ -97,6 +101,8 @@ impl Store {
         match self {
             #[cfg(feature = "postgres")]
             Self::PostgreSQL(_) => ReadShape::Keys,
+            #[cfg(feature = "rqlite")]
+            Self::Rqlite(_) => ReadShape::Keys,
             #[cfg(feature = "mysql")]
             Self::MySQL(_) => ReadShape::Keys,
             #[cfg(feature = "foundation")]

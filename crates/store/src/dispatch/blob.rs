@@ -65,6 +65,8 @@ impl BlobStore {
             BlobStore::Store(store) => match store {
                 #[cfg(feature = "sqlite")]
                 Store::SQLite(store) => store.get_blob(key, 0..usize::MAX).await,
+                #[cfg(feature = "rqlite")]
+                Store::Rqlite(store) => store.get_blob(key, 0..usize::MAX).await,
                 #[cfg(feature = "foundation")]
                 Store::FoundationDb(store) => store.get_blob(key, 0..usize::MAX).await,
                 #[cfg(feature = "postgres")]
@@ -169,6 +171,8 @@ impl BlobStore {
             BlobStore::Store(store) => match store {
                 #[cfg(feature = "sqlite")]
                 Store::SQLite(store) => store.put_blob(key, data).await,
+                #[cfg(feature = "rqlite")]
+                Store::Rqlite(store) => store.put_blob(key, data).await,
                 #[cfg(feature = "foundation")]
                 Store::FoundationDb(store) => store.put_blob(key, &data).await,
                 #[cfg(feature = "postgres")]
@@ -223,6 +227,8 @@ impl BlobStore {
             BlobStore::Store(store) => match store {
                 #[cfg(feature = "sqlite")]
                 Store::SQLite(store) => store.delete_blob(key).await,
+                #[cfg(feature = "rqlite")]
+                Store::Rqlite(store) => store.delete_blob(key).await,
                 #[cfg(feature = "foundation")]
                 Store::FoundationDb(store) => store.delete_blob(key).await,
                 #[cfg(feature = "postgres")]

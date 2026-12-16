@@ -41,6 +41,8 @@ pub(crate) mod range_batch;
 pub mod redis;
 #[cfg(feature = "rocks")]
 pub mod rocksdb;
+#[cfg(feature = "rqlite")]
+pub mod rqlite;
 #[cfg(feature = "s3")]
 pub mod s3;
 #[cfg(all(stalwart_tests, any(feature = "postgres", feature = "mysql")))]
@@ -191,7 +193,7 @@ pub(crate) mod worker {
 pub mod block_hook;
 
 #[allow(dead_code)]
-#[cfg(any(feature = "postgres", feature = "mysql", feature = "sqlite"))]
+#[cfg(any(feature = "postgres", feature = "mysql", feature = "sqlite", feature = "rqlite"))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum ValueColumn {
     Skip,
@@ -199,7 +201,7 @@ pub(crate) enum ValueColumn {
     Counter,
 }
 
-#[cfg(any(feature = "postgres", feature = "mysql", feature = "sqlite"))]
+#[cfg(any(feature = "postgres", feature = "mysql", feature = "sqlite", feature = "rqlite"))]
 impl ValueColumn {
     #[inline]
     pub(crate) fn new(values: bool, subspace: crate::Subspace) -> Self {
@@ -211,6 +213,10 @@ impl ValueColumn {
     }
 
     #[inline]
+    #[cfg_attr(
+        not(any(feature = "postgres", feature = "mysql", feature = "sqlite")),
+        allow(dead_code)
+    )]
     pub(crate) fn is_selected(self) -> bool {
         self != ValueColumn::Skip
     }

@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 use crate::schema::prelude::*;
 
@@ -2208,6 +2209,11 @@ impl EnumImpl for Property {
             b"zoneIpV4" => Property::ZoneIpV4,
             b"zoneIpV6" => Property::ZoneIpV6,
             b"zoomAccountId" => Property::ZoomAccountId,
+            b"readConsistency" => Property::ReadConsistency,
+            b"leaderNotifyUrl" => Property::LeaderNotifyUrl,
+            b"leaderNotifyAuth" => Property::LeaderNotifyAuth,
+            b"leaderDebounce" => Property::LeaderDebounce,
+            b"leaderResendInterval" => Property::LeaderResendInterval,
         }
         .copied()
     }
@@ -3590,6 +3596,11 @@ impl EnumImpl for Property {
             b"zoneIpV4" => Property::ZoneIpV4,
             b"zoneIpV6" => Property::ZoneIpV6,
             b"zoomAccountId" => Property::ZoomAccountId,
+            b"readConsistency" => Property::ReadConsistency,
+            b"leaderNotifyUrl" => Property::LeaderNotifyUrl,
+            b"leaderNotifyAuth" => Property::LeaderNotifyAuth,
+            b"leaderDebounce" => Property::LeaderDebounce,
+            b"leaderResendInterval" => Property::LeaderResendInterval,
         }
         .copied()
     }
@@ -5516,6 +5527,11 @@ impl EnumImpl for Property {
             Property::ZoneIpV4 => "zoneIpV4",
             Property::ZoneIpV6 => "zoneIpV6",
             Property::ZoomAccountId => "zoomAccountId",
+            Property::ReadConsistency => "readConsistency",
+            Property::LeaderNotifyUrl => "leaderNotifyUrl",
+            Property::LeaderNotifyAuth => "leaderNotifyAuth",
+            Property::LeaderDebounce => "leaderDebounce",
+            Property::LeaderResendInterval => "leaderResendInterval",
         }
     }
 
@@ -7445,11 +7461,16 @@ impl EnumImpl for Property {
             112 => Some(Property::ZoneIpV4),
             113 => Some(Property::ZoneIpV6),
             1472 => Some(Property::ZoomAccountId),
+            1480 => Some(Property::ReadConsistency),
+            1481 => Some(Property::LeaderNotifyUrl),
+            1482 => Some(Property::LeaderNotifyAuth),
+            1483 => Some(Property::LeaderDebounce),
+            1484 => Some(Property::LeaderResendInterval),
             _ => None,
         }
     }
 
-    const COUNT: usize = 1480;
+    const COUNT: usize = 1485;
 }
 
 impl serde::Serialize for Property {

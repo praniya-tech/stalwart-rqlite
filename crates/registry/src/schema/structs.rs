@@ -5,6 +5,7 @@
  */
 
 // This file is auto-generated. Do not edit directly.
+// NOTE(stalwart-rqlite): hand-edited to add the rqlite data store; re-apply after regenerating.
 
 use crate::schema::prelude::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -2054,6 +2055,7 @@ pub enum DataStore {
     FoundationDb(FoundationDbStore),
     PostgreSql(PostgreSqlStore),
     MySql(MySqlStore),
+    Rqlite(RqliteStore),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -7826,6 +7828,32 @@ pub struct SqliteStore {
     pub pool_workers: Option<u64>,
     #[serde(rename = "poolMaxConnections")]
     pub pool_max_connections: Option<u64>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RqliteStore {
+    pub urls: Map<String>,
+    #[serde(rename = "authUsername")]
+    pub auth_username: Option<String>,
+    #[serde(rename = "authSecret")]
+    pub auth_secret: SecretKeyOptional,
+    #[serde(rename = "allowInvalidCerts")]
+    pub allow_invalid_certs: bool,
+    #[serde(rename = "responseTimeout")]
+    pub response_timeout: Option<Duration>,
+    #[serde(rename = "readConsistency")]
+    pub read_consistency: Option<String>,
+    #[serde(rename = "leaderNotifyUrl")]
+    pub leader_notify_url: Option<String>,
+    #[serde(rename = "leaderNotifyAuth")]
+    pub leader_notify_auth: Option<String>,
+    #[serde(rename = "pollInterval")]
+    pub poll_interval: Option<Duration>,
+    #[serde(rename = "leaderDebounce")]
+    pub leader_debounce: Option<Duration>,
+    #[serde(rename = "leaderResendInterval")]
+    pub leader_resend_interval: Option<Duration>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
