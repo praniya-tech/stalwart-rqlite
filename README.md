@@ -1,224 +1,175 @@
-<p align="center">
-    <a href="https://stalw.art">
-    <img src="./img/logo-red.svg" height="150">
-    </a>
-</p>
+# stalwart-rqlite
 
-<h3 align="center">
-  Secure, scalable mail & collaboration server with comprehensive protocol support 🛡️ <br/>(IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV, Microsoft Exchange)
-</h3>
+**stalwart-rqlite** is a fork of the [Stalwart](https://stalw.art) mail and collaboration server. It adds [rqlite](https://rqlite.io), replicated SQLite on Raft, as a Stalwart **data store**. The goal is an on-premises Stalwart cluster that is easy to deploy, run and automate, without having to operate PostgreSQL or FoundationDB.
 
-<br>
+> [!IMPORTANT]
+> This is an independent fork. It is **not** affiliated with, endorsed by or supported by Stalwart Labs. Please don't report problems with this fork to Stalwart's support portal or issue tracker; report them in this repository.
 
-<p align="center">
-  <a href="https://github.com/stalwartlabs/stalwart/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/stalwartlabs/stalwart/ci.yml?style=flat-square" alt="continuous integration"></a>
-  &nbsp;
-  <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?label=license&style=flat-square" alt="License: AGPL v3"></a>
-  &nbsp;
-  <a href="https://stalw.art/docs/install/get-started"><img src="https://img.shields.io/badge/read_the-docs-red?style=flat-square" alt="Documentation"></a>
-  &nbsp;
-  <a href="https://github.com/stalwartlabs/stalwart/releases"><img src="https://img.shields.io/github/downloads/stalwartlabs/stalwart/total?style=flat-square" alt="downloads"></a
-</p>
-<p align="center">
-  <a href="https://mastodon.social/@stalwartlabs"><img src="https://img.shields.io/mastodon/follow/109929667531941122?style=flat-square&logo=mastodon&color=%236364ff&label=Mastodon" alt="Mastodon"></a>
-  &nbsp;
-  <a href="https://twitter.com/stalwartlabs"><img src="https://img.shields.io/twitter/follow/stalwartlabs?style=flat-square&logo=x&label=Twitter" alt="Twitter"></a>
-  <a href="https://discord.gg/vhqRgdhguq"><img src="https://img.shields.io/discord/923615863037390889?label=Discord&logo=discord&style=flat-square" alt="Discord"></a>
-  &nbsp;
-  <a href="https://www.reddit.com/r/stalwartlabs/"><img src="https://img.shields.io/reddit/subreddit-subscribers/stalwartlabs?label=%2Fr%2Fstalwartlabs&logo=reddit&style=flat-square" alt="Reddit"></a>
-</p>
+## What this fork adds
 
-## Features
+- **rqlite data store** (`"@type": "Rqlite"`)
+  - Talks to a local `rqlited` over its HTTP API and fails over to the other nodes if it can't be reached.
+  - Supports every write Stalwart needs: atomic batches, ID allocation, counters, merges and asserts. rqlite has no interactive transactions, so the store reads first and then commits through guarded transactions that are retried on conflict (optimistic concurrency control).
+  - Configurable read consistency (`none`, `weak`, `linearizable`, `strong` or `auto`).
+  - Blobs can also be stored in rqlite, but an external blob store such as S3, MinIO or Garage is recommended.
+- **Leader-change notifier** for floating IPs and load balancers
+  - Each node polls its own rqlite node and POSTs its role (leader or not leader) to an HTTP endpoint you provide. That endpoint is usually a small sidecar that moves a floating IP.
+  - A role change is reported only after a configurable debounce, so brief blips are never sent. Failed notifications are retried, and the current role is re-sent periodically.
+- **3-node test lab** in [`tests/rqlite-cluster`](tests/rqlite-cluster): Docker Compose plus end-to-end tests covering cross-node mail, concurrent delivery, leader blips, network partitions, rqlited failure and floating-IP movement.
 
-**Stalwart** is an open-source mail & collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support and a wide range of modern features. It is written in Rust and designed to be secure, fast, robust and scalable.
+Everything else is upstream Stalwart. That includes JMAP, IMAP, POP3, SMTP, CalDAV, CardDAV, WebDAV and Exchange, the spam filter, encryption and the web admin. See the [upstream README](https://github.com/stalwartlabs/stalwart#readme) and the [Stalwart documentation](https://stalw.art/docs/install/get-started).
 
-Key features:
+The full design, settings, notifier payload and Raft tuning guide are in [`docs/rqlite.md`](docs/rqlite.md).
 
-- **Email** server with complete protocol support:
-  - JMAP: 
-    * [JMAP for Mail](https://datatracker.ietf.org/doc/html/rfc8621) server.
-    * [JMAP for Sieve Scripts](https://www.rfc-editor.org/rfc/rfc9661.html).
-    * [JMAP Object Metadata](https://datatracker.ietf.org/doc/html/draft-ietf-jmap-metadata-04) for e-mails, mailboxes, calendars, contacts, files and Sieve scripts.
-    * [WebSocket](https://datatracker.ietf.org/doc/html/rfc8887), [Blob Management](https://www.rfc-editor.org/rfc/rfc9404.html) and [Quotas](https://www.rfc-editor.org/rfc/rfc9425.html) extensions.
-  - IMAP:
-    * [IMAP4rev2](https://datatracker.ietf.org/doc/html/rfc9051) and [IMAP4rev1](https://datatracker.ietf.org/doc/html/rfc3501) server.
-    * [ManageSieve](https://datatracker.ietf.org/doc/html/rfc5804) server.
-    * Numerous [extensions](https://stalw.art/docs/development/rfcs#imap4-and-extensions) supported.
-  - POP3:
-    - [POP3](https://datatracker.ietf.org/doc/html/rfc1939) server.
-    - [STLS](https://datatracker.ietf.org/doc/html/rfc2595) and [SASL](https://datatracker.ietf.org/doc/html/rfc5034) support as well as other [extensions](https://datatracker.ietf.org/doc/html/rfc2449).
-  - SMTP:
-    * SMTP server with built-in [DMARC](https://datatracker.ietf.org/doc/html/rfc7489), [DKIMv2](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/) (including post-quantum signatures), [DKIMv1](https://datatracker.ietf.org/doc/html/rfc6376), [SPF](https://datatracker.ietf.org/doc/html/rfc7208) and [ARC](https://datatracker.ietf.org/doc/html/rfc8617) support for message authentication.
-    * Strong transport security through [DANE](https://datatracker.ietf.org/doc/html/rfc6698), [MTA-STS](https://datatracker.ietf.org/doc/html/rfc8461) and [SMTP TLS](https://datatracker.ietf.org/doc/html/rfc8460) reporting.
-    * Automated DKIM key rotation and management.
-    * Inbound throttling and filtering with granular configuration rules, sieve scripting, MTA hooks and milter integration.
-    * Distributed virtual queues with delayed delivery, priority delivery, quotas, routing rules and throttling support.
-    * Envelope rewriting and message modification.
-  - Microsoft Exchange (drop-in replacement for Outlook and ActiveSync clients):
-    * [MAPI over HTTP](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxcmapihttp/d502edcf-0b22-42f2-8500-019f00d60245) for classic Outlook for Windows, in cached and online mode.
-    * Exchange Web Services (EWS) for Outlook for Mac and Apple Mail, Calendar and Contacts.
-    * [Exchange ActiveSync](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-ashttp/4cbf28dc-2876-41c6-9d87-ba9db86cd40d) 14.1 and 16.1 for phones and tablets.
-    * Autodiscover, global address list and offline address book.
-- **Collaboration** server:
-  - Calendaring and scheduling:
-    - [CalDAV](https://datatracker.ietf.org/doc/html/rfc4791) and [CalDAV Scheduling](https://datatracker.ietf.org/doc/html/rfc6638) support.
-    - [JMAP for Calendars](https://datatracker.ietf.org/doc/html/draft-ietf-jmap-calendars-32) support.
-    - Booking pages for one-on-one, collective, round-robin, group and resource meetings, with schedules, approval, reminders and self-service rescheduling.
-    - Meeting polls to find a time that works for everyone, then invite the participants to the chosen time.
-    - Video meetings with Zoom, BigBlueButton, Jitsi, MiroTalk and OpenVidu rooms created automatically for bookings and polls.
-  - Contact management:
-    - [CardDAV](https://datatracker.ietf.org/doc/html/rfc6352) support.
-    - [JMAP for Contacts](https://datatracker.ietf.org/doc/html/rfc9610) support.
-  - File storage:
-    - [WebDAV](https://datatracker.ietf.org/doc/html/rfc4918) support.
-    - [JMAP for File Storage](https://datatracker.ietf.org/doc/html/draft-ietf-jmap-filenode-17) support.
-  - Sharing with fine-grained access controls:
-    - [WebDAV ACL](https://datatracker.ietf.org/doc/html/rfc3744) support.
-    - [JMAP Sharing](https://datatracker.ietf.org/doc/html/rfc9670) support.
-- **Spam** and **Phishing** built-in filter:
-  - Comprehensive set of filtering **rules** on par with popular solutions.
-  - AI spam classifier with support for OpenAI-compatible, Anthropic, Google Gemini and Ollama models.
-  - Statistical **spam classifier** with collaborative filtering, automatic training capabilities and address book integration.
-  - DNS Blocklists (**DNSBLs**) checking of IP addresses, domains, and hashes.
-  - Collaborative digest-based spam filtering with **Pyzor**.
-  - **Phishing** protection against homographic URL attacks, sender spoofing and other techniques.
-  - Trusted **reply** tracking to recognize and prioritize genuine e-mail replies.
-  - Sender **reputation** monitoring by IP address, ASN, domain and email address.
-  - **Greylisting** to temporarily defer unknown senders.
-  - **Spam traps** to set up decoy email addresses that catch and analyze spam.
-- **Flexible**:
-  - Pluggable storage backends with **RocksDB**, **FoundationDB**, **PostgreSQL**, **mySQL**, **SQLite**, **S3-Compatible**, **Azure** and **Redis** support.
-  - Full-text search available in 17 languages using the built-in search engine or via **Meilisearch**, **ElasticSearch**, **OpenSearch**, **PostgreSQL** or **mySQL** backends.
-  - Text extraction and indexing of **PDF**, **Microsoft Office**, **OpenDocument**, **EPUB** and **RTF** documents.
-  - Sieve scripting language with support for all [registered extensions](https://www.iana.org/assignments/sieve-extensions/sieve-extensions.xhtml).
-  - Email aliases, mailing lists, subaddressing and catch-all addresses support.
-  - Automated DNS management.
-  - Automatic account configuration and discovery with [PACC](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-pacc/), [autoconfig](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-autoconfig/) and [autodiscover](https://learn.microsoft.com/en-us/exchange/architecture/client-access/autodiscover?view=exchserver-2019) for Exchange and Outlook clients.
-  - Multi-tenancy support with domain and tenant isolation.
-  - Disk quotas per user and tenant.
-- **Encryption** with **OpenPGP** and **S/MIME**:
-  - Encryption at rest of each user's mailbox with their own OpenPGP key or S/MIME certificate.
-  - Encryption gateway that encrypts outgoing mail for remote recipients, with opportunistic or required policies and no software needed on the sender's side.
-  - Recipient key discovery from Web Key Directory, keys.openpgp.org, HKP keyservers and DNSSEC-validated OPENPGPKEY and SMIMEA records.
-  - Key harvesting from S/MIME signatures and Autocrypt headers of authenticated incoming mail.
-  - S/MIME certificate validation with bundled root certificates, custom trust anchors and revocation lists.
-  - Post-quantum encryption with ML-KEM for both OpenPGP ([RFC 9980](https://www.rfc-editor.org/rfc/rfc9980)) and S/MIME ([RFC 9936](https://www.rfc-editor.org/rfc/rfc9936)).
-  - OpenPGP v4 and v6 keys with RSA, ECDH (NIST P-256, P-384, P-521, Curve25519), X25519 and X448, and AES-OCB or AES-GCM authenticated encryption ([RFC 9580](https://www.rfc-editor.org/rfc/rfc9580)).
-  - S/MIME with RSA (PKCS #1 v1.5 and RSA-OAEP), ECDH (NIST P-256, P-384, P-521), X25519 and X448 certificates, and AES-CBC or AES-GCM content encryption.
-  - [Header protection](https://www.rfc-editor.org/rfc/rfc9788) with Subject hiding.
-- **Secure and robust**:
-  - Automatic TLS certificate provisioning with [ACME](https://datatracker.ietf.org/doc/html/rfc8555) using `TLS-ALPN-01`, `DNS-01`, `DNS-PERSIST-01` or `HTTP-01` challenges.
-  - Blob store encryption with server-held AES-256-GCM or ChaCha20-Poly1305 keys, with key rotation and re-encryption of stored data.
-  - Automated blocking of IP addresses that attack, abuse or scan the server for exploits.
-  - SSRF protection for outbound requests.
-  - Rate limiting.
-  - Security audited (read the [report](https://stalw.art/blog/security-audit)).
-  - Memory safe (thanks to Rust).
-- **Scalable and fault-tolerant**:
-  - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
-  - Built with **fault tolerance** and **high availability** in mind, recovers from hardware or software failures with minimal operational impact. 
-  - Peer-to-peer cluster coordination or with **Kafka**, **Redpanda**, **NATS** or **Redis**.
-  - **Kubernetes**, **Apache Mesos** and **Docker Swarm** support for automated scaling and container orchestration.
-  - Read replicas, sharded blob storage and in-memory data stores for high performance and low latency.
-  - Tiered caching with snapshots that can be swapped to disk, Redis or the blob store.
-- **Authentication and Authorization**:
-  - **OpenID Connect** authentication.
-  - OAuth 2.0 authorization with [authorization code](https://www.rfc-editor.org/rfc/rfc8628) and [device authorization](https://www.rfc-editor.org/rfc/rfc8628) flows.
-  - OAuth scopes, connected applications management and [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/).
-  - **LDAP**, **OIDC**, **SQL** or built-in authentication backend support.
-  - System for Cross-domain Identity Management ([SCIM](https://www.rfc-editor.org/info/rfc7643/)) v2 for automated provisioning.
-  - Two-factor authentication with Time-based One-Time Passwords (`2FA-TOTP`) 
-  - Passkeys ([WebAuthn](https://www.w3.org/TR/webauthn-3/)) for passwordless, phishing-resistant sign-in.
-  - Application passwords (App Passwords).
-  - Roles and permissions.
-  - Access Control Lists (ACLs).
-- **Observability**:
-  - Logging and tracing with **OpenTelemetry**, journald, log files and console support.
-  - Metrics with **OpenTelemetry** and **Prometheus** integration.
-  - Webhooks for event-driven automation.
-  - Alerts with email and webhook notifications.
-  - Live tracing and metrics.
-- **Web-based administration**:
-  - Dashboard with real-time statistics and monitoring.
-  - Account, domain, group and mailing list management.
-  - Booking pages, bookings and meeting polls management.
-  - SMTP queue management for messages and outbound DMARC and TLS reports.
-  - Report visualization interface for received DMARC, TLS-RPT and Failure (ARF) reports.
-  - Configuration of every aspect of the mail server.
-  - Log viewer with search and filtering capabilities.
-  - Self-service portal for password reset and encryption-at-rest key management.
+## Architecture
 
-## Screenshots
+```
+            ┌──────────── node A ────────────┐   ┌─── node B ───┐   ┌─── node C ───┐
+ clients ─▶ │ floating IP ◀── sidecar ◀─POST─┐ │   │  ...         │   │  ...         │
+            │                 Stalwart ──────┘ │   │  Stalwart    │   │  Stalwart    │
+            │                   │ HTTP         │   │    │         │   │    │         │
+            │                 rqlited ◀────────┼───┼─▶ rqlited ◀──┼───┼─▶ rqlited    │
+            └──────────────────────────────────┘   └──────────────┘   └──────────────┘
+                            Redis / Valkey: shared in-memory store + cluster pub/sub
+```
 
-<img src="./img/demo.gif">
+A cluster needs:
 
-## Presentation
-
-Whether you are evaluating options, presenting Stalwart to your team or your boss, or just curious about how it works under the hood, the [slides](https://stalw.art/slides) walk you through its key features, architecture and benefits.
+| Component | Why |
+|---|---|
+| **rqlited** on every node (3 or 5 nodes) | The data store: accounts, mailboxes, indexes and settings. |
+| **Redis or Valkey** | Stalwart only enables a cluster coordinator when the in-memory store is Redis (or Stalwart Keep). With Redis as the in-memory store, the `Default` coordinator reuses it, so no NATS or Kafka is needed. |
+| **Blob store** (recommended) | S3, MinIO, Garage or a shared filesystem for message bodies and files. |
+| **Sidecar** (optional) | Your HTTP endpoint that receives the leader notifications and moves a floating IP. |
 
 ## Get Started
 
-Install Stalwart on your server by following the instructions for your platform:
+There are no prebuilt binaries or images for this fork yet, so you build it from source.
 
-- [Linux / MacOS / FreeBSD](https://stalw.art/docs/install/platform/linux)
-- [Windows](https://stalw.art/docs/install/platform/windows)
-- [Docker](https://stalw.art/docs/install/platform/docker)
+### 1. Build
 
-All documentation is available at [stalw.art/docs](https://stalw.art/docs/install/get-started).
+You need Rust (stable), plus `clang`, `libclang-dev` and `cmake` for RocksDB.
 
-## Where do I get support?
+```sh
+git clone https://github.com/praniya-tech/stalwart-rqlite.git
+cd stalwart-rqlite
+cargo build --release -p stalwart --features redis
+# binary: target/release/stalwart
+```
 
-If you run into a problem, find a bug or have a question, head to the [Stalwart Support Portal](https://support.stalw.art). It is free for everyone, and our team answers.
+The default features already include `rqlite`. The `redis` feature is required for clustering.
 
-Organizations that need more can purchase an [Enterprise license](https://stalw.art/enterprise) for priority support from Stalwart Labs S.L., with response-time commitments and a private Priority Support area on the portal.
+If you'd rather not install a toolchain, you can build inside a container:
 
-## Why isn't everything AGPL?
+```sh
+docker run --rm -v "$PWD":/src -w /src docker.io/library/rust:latest bash -c '
+  apt-get update -qq && apt-get install -yq --no-install-recommends clang libclang-dev cmake >/dev/null &&
+  cargo build --release -p stalwart --features redis'
+```
 
-About 85% of Stalwart's features are free and open source under the AGPL-3.0. The rest make up the [Enterprise edition](https://stalw.art/enterprise/), and are mostly features that matter to large organizations and hosting providers running Stalwart at scale, such as multi-tenancy, SCIM provisioning, sharded storage and live telemetry. The full breakdown is on the [comparison page](https://stalw.art/compare/).
+### 2. Start rqlite on every node
 
-Stalwart is built by a full-time professional team, not as a side project, and open source sponsorship covers only a small fraction of what that costs. Enterprise subscriptions pay for the work that every Stalwart user benefits from:
+Use rqlite 8 or later; the fork is tested with 10.10.2. For example, on node A (`10.0.0.1`), with nodes B and C on `10.0.0.2` and `10.0.0.3`:
 
-- The engineers who maintain and extend the Community edition, with a new release every week.
-- Security fixes within 24 hours of a report, and an independent security audit every time a large part of Stalwart is rewritten.
-- Free community support at [support.stalw.art](https://support.stalw.art).
-- Stress tests and benchmarks on dozens of cloud servers at a time across many regions.
-- Work on email standards at the IETF, where we are the authors of multiple Internet-Drafts in progress.
+```sh
+rqlited -node-id A \
+  -http-addr 0.0.0.0:4001 -http-adv-addr 10.0.0.1:4001 \
+  -raft-addr 0.0.0.0:4002 -raft-adv-addr 10.0.0.1:4002 \
+  -bootstrap-expect 3 -join 10.0.0.1:4002,10.0.0.2:4002,10.0.0.3:4002 \
+  -raft-heartbeat-timeout 3s -raft-election-timeout 3s -raft-leader-lease-timeout 2500ms \
+  /var/lib/rqlite
+```
 
-The Community edition is complete and open source, and it will stay that way:
+The last three flags let the cluster ride out network blips of up to about 2 seconds without changing leader. Failover takes about 10–13 seconds with them. See the trade-off table in [`docs/rqlite.md`](docs/rqlite.md#debounce-vs-rqlite-raft-timeouts). Protect rqlite with authentication and TLS, or keep it on a private network.
 
-- Stalwart remains licensed under the AGPL-3.0.
-- No existing open source feature will ever be moved to the Enterprise edition.
-- Most new features go to the Community edition.
+### 3. Start Redis or Valkey
 
-If you find Stalwart useful, there are two ways to help keep it free. If your organization needs Enterprise features, [subscribe to the Enterprise edition](https://stalw.art/pricing/). Otherwise, you can [become a sponsor on OpenCollective](https://opencollective.com/stalwart): sponsors who contribute $5 per month or more automatically receive an Enterprise license, and those who contribute $30 per month or more also get access to [Premium Support](https://stalw.art/support) from Stalwart Labs. Thank you!
+Run one instance that every node can reach, for example `valkey-server` on `10.0.0.5:6379`. Use Sentinel or a cluster if Redis itself must be highly available.
 
-## How can I contribute?
+### 4. Bootstrap the first node
 
-Contributions are welcome, with a few rules that keep the project maintainable:
+Start Stalwart on node A with a config path that doesn't exist yet. It comes up in **bootstrap mode** on port 8080:
 
-- Small, self-contained fixes and contributions are accepted as pull requests.
-- New features are not accepted as pull requests. Submit them at [support.stalw.art](https://support.stalw.art) under the **Feature Ideas** category instead.
-- Contributors must sign the [Fiduciary Contributor License Agreement (FLA)](CONTRIBUTING.md#fiduciary-contributor-license-agreement).
-- LLM-generated code is not accepted. You must review and understand every line you submit.
+```sh
+STALWART_RECOVERY_ADMIN='admin:choose-a-long-password' \
+STALWART_HOSTNAME=mail-a.example.com \
+  ./stalwart --config /etc/stalwart/config.json
+```
 
-The full guidelines are in [CONTRIBUTING.md](CONTRIBUTING.md). You can also help without writing code: report bugs, answer questions on the support portal, or tell others about Stalwart.
+The web setup wizard has no rqlite form yet, so complete the bootstrap with a single JMAP call. It does four things:
+- sets the rqlite data store and the Redis in-memory store,
+- writes `/etc/stalwart/config.json`,
+- creates the default domain,
+- returns a permanent administrator account (`admin@<domain>`) and its password.
 
-## Funding
+```sh
+curl -s -u 'admin:choose-a-long-password' -H 'Content-Type: application/json' \
+  http://10.0.0.1:8080/jmap -d '{
+  "using": ["urn:ietf:params:jmap:core", "urn:stalwart:jmap"],
+  "methodCalls": [["x:Bootstrap/set", {"update": {"singleton": {
+    "defaultHostname": "mail-a.example.com",
+    "defaultDomain": "example.com",
+    "dataStore": {
+      "@type": "Rqlite",
+      "urls": {"http://127.0.0.1:4001": true, "http://10.0.0.1:4001": true,
+               "http://10.0.0.2:4001": true, "http://10.0.0.3:4001": true},
+      "readConsistency": "weak",
+      "leaderNotifyUrl": "http://127.0.0.1:9000/leader",
+      "leaderDebounce": 3000
+    },
+    "inMemoryStore": {"@type": "Redis", "url": "redis://10.0.0.5:6379"}
+  }}}, "0"]]
+}'
+```
 
-Part of the development of this project was funded through:
+- Keep the `username` and `secret` from the response.
+- Drop `leaderNotifyUrl` if you don't use a sidecar.
+- You can choose a blob store here (`"blobStore"`) or later in the web admin.
 
-- [NGI0 Entrust Fund](https://nlnet.nl/entrust), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101069594.
-- [NGI Zero Core](https://nlnet.nl/NGI0/), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101092990.
+Restart Stalwart on node A, still with the same `--config` path. Then switch on cluster coordination through Redis and restart once more:
+
+```sh
+curl -s -u 'admin:choose-a-long-password' -H 'Content-Type: application/json' \
+  http://10.0.0.1:8080/jmap -d '{
+  "using": ["urn:ietf:params:jmap:core", "urn:stalwart:jmap"],
+  "methodCalls": [["x:Coordinator/set", {"update": {"singleton": {"@type": "Default"}}}, "0"]]
+}'
+```
+
+### 5. Start the other nodes
+
+Copy `/etc/stalwart/config.json` from node A to nodes B and C unchanged. It lists `127.0.0.1:4001` first, so every node talks to its own rqlited and its own sidecar. Then start Stalwart on each of them with its own `STALWART_HOSTNAME`. All nodes share the configuration stored in rqlite, so further changes are made once, through the web admin at `http://<node>:8080/admin` or the JMAP API.
+
+Once you can log in as the permanent administrator, remove `STALWART_RECOVERY_ADMIN`.
+
+### 6. Hook up the floating IP (optional)
+
+Each node POSTs JSON like `{"event": "rqlite.leader", "isLeader": true, "nodeId": "A", "term": 7, "sequence": 12, ...}` to its `leaderNotifyUrl`. Your sidecar adds the floating IP when `isLeader` is true and removes it otherwise. There is a minimal Python sidecar in [`docs/rqlite.md`](docs/rqlite.md#minimal-sidecar-python), and the one used by the tests is in [`tests/rqlite-cluster/sidecar`](tests/rqlite-cluster/sidecar/sidecar.py).
+
+### Try it locally first
+
+The [test lab](tests/rqlite-cluster/README.md) builds the fork and starts a complete 3-node cluster (rqlite, Valkey, sidecars and a floating IP) on one Docker host, then runs the end-to-end tests:
+
+```sh
+cd tests/rqlite-cluster
+./cluster.sh build && ./cluster.sh up && ./cluster.sh test
+./cluster.sh down
+```
+
+## Limitations
+
+- **Admin UI:** the web admin has no rqlite form. Set up the rqlite data store through `config.json` or the JMAP API as shown above.
+- **Backups:** Stalwart's built-in backup does not support rqlite. Use rqlite's own backups (`/db/backup`).
+- **Writes:** every write goes through the rqlite leader. Heavily contended keys are retried under optimistic concurrency control.
+- **Registry files:** the generated files under `crates/registry/src/schema/` were edited by hand. Regenerating them from upstream will drop the rqlite types.
+- **Platforms:** only Linux has been tested so far. Windows and macOS are planned.
+
+## Upstream, support and contributing
+
+This fork follows upstream Stalwart releases. Stalwart Labs does not accept LLM-generated pull requests, issues or security reports; see [AGENTS.md](AGENTS.md). Don't send changes from this fork upstream, and don't report fork-specific problems there. For problems with Stalwart itself that you can reproduce on an official release, use [support.stalw.art](https://support.stalw.art).
 
 ## License
 
-This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0; as published by the Free Software Foundation) and the **Stalwart Enterprise License 3.0 (SELv3)**:
+Like upstream Stalwart, this project is dual-licensed under the **GNU Affero General Public License v3.0** ([AGPL-3.0](./LICENSES/AGPL-3.0-only.txt)) and the **Stalwart Enterprise License 3.0** ([SELv3](https://stalw.art/legal/license)). Each file carries its license notice following the [REUSE guidelines](https://reuse.software/), and the full license texts are in [LICENSES](./LICENSES/). Enterprise features compiled into this build still require a valid Stalwart Enterprise license to use.
 
-- The [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt) is a free software license that ensures your freedom to use, modify, and distribute the software, with the condition that any modified versions of the software must also be distributed under the same license. 
-- The [Stalwart Enterprise License 3.0 (SELv3)](https://stalw.art/legal/license) is a proprietary license designed for commercial use. It offers additional features and greater flexibility for businesses that do not wish to comply with the AGPL-3.0 license requirements. 
-
-Each file in this project contains a license notice at the top, indicating the applicable license(s). The license notice follows the [REUSE guidelines](https://reuse.software/) to ensure clarity and consistency. The full text of each license is available in the [LICENSES](./LICENSES/) directory.
-
-## Copyright
-
-Copyright (C) 2020, Stalwart Labs LLC
+Stalwart is Copyright (C) 2020, Stalwart Labs LLC. This fork is not an official Stalwart product.
