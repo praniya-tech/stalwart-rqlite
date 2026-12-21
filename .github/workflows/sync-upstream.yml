@@ -1,0 +1,82 @@
+# Merges upstream Stalwart (stalwartlabs/stalwart, branch main) into this
+# fork's main branch once a day, then triggers "rqlite CI".
+#
+# If the merge conflicts, the job fails (GitHub emails you) and nothing is
+# pushed; merge by hand in that case:
+#   git fetch https://github.com/stalwartlabs/stalwart.git main
+#   git merge FETCH_HEAD   # resolve, commit, push
+#
+# Secret SYNC_TOKEN (recommended): a fine-grained personal access token for
+# this repository only, with "Contents: read and write" and
+# "Workflows: read and write". The default GITHUB_TOKEN cannot push commits
+# that touch .github/workflows/, which upstream changes regularly.
+
+name: "Sync upstream"
+
+on:
+  schedule:
+    - cron: "23 3 * * *" # daily, 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_URL: https://github.com/stalwartlabs/stalwart.git
+  UPSTREAM_BRANCH: main
+  TARGET_BRANCH: main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SYNC_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags "$UPSTREAM_URL" "$UPSTREAM_BRANCH"
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Already up to date with upstream."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git merge --no-edit -m "Merge upstream $UPSTREAM_BRANCH ($(git rev-parse --short FETCH_HEAD))" FETCH_HEAD; then
+            {
+              echo "### Merge conflict with upstream"
+              echo
+              echo '```'
+              git diff --name-only --diff-filter=U
+              echo '```'
+              echo "Merge by hand (see the comment at the top of sync-upstream.yml)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            git merge --abort
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        if: steps.merge.outputs.changed == 'true'
+        run: git push origin "HEAD:$TARGET_BRANCH"
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so
+      # start CI explicitly. A push made with SYNC_TOKEN triggers it already.
+      - name: Trigger rqlite CI
+        if: steps.merge.outputs.changed == 'true' && env.HAS_SYNC_TOKEN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run rqlite-ci.yml --repo "$GITHUB_REPOSITORY" --ref "$TARGET_BRANCH"

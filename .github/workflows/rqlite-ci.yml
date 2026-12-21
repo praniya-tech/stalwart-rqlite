@@ -1,0 +1,80 @@
+# Fork-specific CI for stalwart-rqlite. The upstream workflows (ci.yml and
+# friends) build without the `rqlite` feature, only run on release tags and
+# publish images, so they are disabled in this fork. See .github/README.md.
+
+name: "rqlite CI"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SCCACHE_GHA_ENABLED: true
+  RUSTC_WRAPPER: sccache
+  CARGO_TERM_COLOR: always
+  CARGO_NET_RETRY: 10
+  CARGO_INCREMENTAL: 0
+  # Debug info makes the target directory too large for the runner's disk.
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+  AWS_LC_SYS_PREBUILT_NASM: 1
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+
+    services:
+      rqlite:
+        image: rqlite/rqlite:10.10.2
+        ports:
+          - 4001:4001
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/local/share/powershell /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yq --no-install-recommends clang libclang-dev cmake
+
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
+      - name: Run sccache-cache
+        uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          disable_annotations: true
+
+      - name: Wait for rqlite
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4001/readyz && exit 0
+            sleep 2
+          done
+          echo "rqlite did not become ready" >&2
+          exit 1
+
+      - name: Test rqlite store (unit + integration)
+        env:
+          RQLITE_TEST_URL: http://127.0.0.1:4001
+        run: cargo test -p store --features rqlite rqlite
+
+      - name: Build stalwart (default features + redis)
+        run: cargo build -p stalwart --features redis
