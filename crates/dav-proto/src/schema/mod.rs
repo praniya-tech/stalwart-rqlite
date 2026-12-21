@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -219,6 +219,7 @@ pub enum Element {
     Description,
     Discouraged,
     Displayname,
+    EmailAddressSet,
     Eq,
     Error,
     Exclusive,
@@ -601,6 +602,7 @@ impl Element {
             "description" => Element::Description,
             "discouraged" => Element::Discouraged,
             "displayname" => Element::Displayname,
+            "email-address-set" => Element::EmailAddressSet,
             "eq" => Element::Eq,
             "error" => Element::Error,
             "exclusive" => Element::Exclusive,
@@ -988,6 +990,7 @@ impl AsRef<str> for Element {
             Element::Description => "description",
             Element::Discouraged => "discouraged",
             Element::Displayname => "displayname",
+            Element::EmailAddressSet => "email-address-set",
             Element::Eq => "eq",
             Element::Error => "error",
             Element::Exclusive => "exclusive",

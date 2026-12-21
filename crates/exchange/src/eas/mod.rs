@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -8,6 +8,7 @@ pub mod compose;
 pub mod context;
 pub mod convert;
 pub mod device;
+pub mod devices;
 pub mod directory;
 pub mod find;
 pub mod folder_id;
@@ -181,7 +182,7 @@ impl EasHandler for Server {
 
         let ctx = EasContext::new(access_token, device, version, line.params, session);
 
-        match self.eas_gate(&ctx, command, line.policy_key).await? {
+        match self.eas_gate(&ctx, command).await? {
             DeviceGate::Allow => {}
             DeviceGate::Refuse(response) => return Ok(response.into_http(Some(version))),
         }

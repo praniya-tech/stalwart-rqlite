@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -12,7 +12,7 @@ use crate::{
     storage::{ObjectQuota, encryption::AccountEncryption},
 };
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 use crate::storage::TenantQuota;
@@ -74,7 +74,7 @@ pub struct DomainCache {
     pub names: Box<[Box<str>]>,
     pub id: u32,
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub id_directory: Option<u32>,
@@ -91,9 +91,10 @@ pub const DOMAIN_FLAG_SUB_ADDRESSING: u8 = 1 << 1;
 pub const DOMAIN_FLAG_DKIM2_STRICT: u8 = 1 << 3;
 pub const DOMAIN_FLAG_DNS_MANAGED: u8 = 1 << 4;
 pub const DOMAIN_FLAG_SUB_ADDRESSING_LOCAL_LOOKUP: u8 = 1 << 5;
+pub const DOMAIN_FLAG_DISABLED: u8 = 1 << 6;
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 pub const DOMAIN_FLAG_SCIM_PROVISIONING: u8 = 1 << 2;
 // SPDX-SnippetEnd
@@ -104,7 +105,7 @@ pub struct AccountCache {
     pub id: u32,
     pub addresses: Box<[EmailAddress]>,
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub id_tenant: Option<u32>,
@@ -158,7 +159,7 @@ pub struct MailingListCache {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 #[derive(Debug, Clone)]
@@ -199,7 +200,7 @@ pub struct AccessTokenInner {
     pub(crate) account_id: u32,
     pub(crate) obj_size: u32,
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub(crate) tenant_id: Option<u32>,
@@ -241,7 +242,7 @@ pub struct AccountInfo {
 pub struct ChangedBy {
     pub account_id: u32,
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub tenant_id: Option<u32>,
@@ -353,7 +354,7 @@ impl CacheItemWeight for MailingListCache {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl CacheItemWeight for TenantCache {
@@ -418,7 +419,7 @@ impl AccountCache {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     #[inline]
@@ -439,8 +440,12 @@ impl DomainCache {
         self.names.first().map(|s| s.as_ref()).unwrap_or_default()
     }
 
+    pub fn is_enabled(&self) -> bool {
+        (self.flags & DOMAIN_FLAG_DISABLED) == 0
+    }
+
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     #[inline]
@@ -456,7 +461,7 @@ impl DomainCache {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[inline]
     pub fn allows_scim_provisioning(&self) -> bool {

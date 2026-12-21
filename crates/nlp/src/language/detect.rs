@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -42,26 +42,23 @@ impl LanguageDetector {
     }
 
     pub fn detect(&mut self, text: &str, min_score: f64) -> Language {
-        if let Some((language, confidence)) = LanguageDetector::detect_single(text) {
-            let w = self
-                .lang_detected
-                .entry(language)
-                .or_insert_with(|| WeightedAverage {
-                    weight: 0,
-                    confidence: 0.0,
-                    occurrences: 0,
-                });
-            w.occurrences += 1;
-            w.weight += text.len();
-            w.confidence += confidence * text.len() as f64;
-            if confidence < min_score {
-                Language::Unknown
-            } else {
-                language
-            }
-        } else {
-            Language::Unknown
-        }
+        let Some((language, confidence)) = LanguageDetector::detect_single(text)
+            .filter(|(_, confidence)| *confidence >= min_score)
+        else {
+            return Language::Unknown;
+        };
+        let w = self
+            .lang_detected
+            .entry(language)
+            .or_insert_with(|| WeightedAverage {
+                weight: 0,
+                confidence: 0.0,
+                occurrences: 0,
+            });
+        w.occurrences += 1;
+        w.weight += text.len();
+        w.confidence += confidence * text.len() as f64;
+        language
     }
 
     pub fn most_frequent_language(&self) -> Option<Language> {

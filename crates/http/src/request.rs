@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -27,6 +27,7 @@ use crate::{
     branding::BrandingHandler,
     form::FormHandler,
     is_exchange_enabled,
+    legacy_rsvp::legacy_rsvp_url,
     stream::InFlightStream,
 };
 use common::{
@@ -81,7 +82,7 @@ use jmap::{
 };
 use jmap_proto::request::{Request, capability::Session};
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 use scim::request::ScimRequestHandler;
@@ -94,6 +95,7 @@ use store::dispatch::lookup::KeyValue;
 use telemetry::prometheus::negotiate::negotiate;
 use trc::SecurityEvent;
 use types::{blob::BlobId, id::Id};
+use utils::url_params::UrlParams;
 
 const UPLOAD_OWN_ACCOUNT_ONLY: &str = concat!(
     "Files can only be uploaded to your own account. ",
@@ -277,17 +279,25 @@ impl ParseHttp for Server {
                                 .assert_is_member(account_id)
                                 .map_err(|err| err.details(UPLOAD_OWN_ACCOUNT_ONLY))?;
 
-                            return match fetch_body(
-                                &mut req,
+                            let max_size =
                                 if !access_token.has_permission(Permission::UnlimitedUploads) {
                                     self.core.jmap.upload_max_size
                                 } else {
                                     0
-                                },
-                                session.session_id,
-                            )
-                            .await
+                                };
+                            if let Some(declared) = req
+                                .body()
+                                .size_hint()
+                                .exact()
+                                .filter(|&declared| max_size != 0 && declared > max_size as u64)
                             {
+                                return Err(trc::LimitEvent::SizeUpload
+                                    .into_err()
+                                    .ctx(trc::Key::Size, declared)
+                                    .ctx(trc::Key::Limit, max_size));
+                            }
+
+                            return match fetch_body(&mut req, max_size, session.session_id).await {
                                 Some(bytes) => Ok(self
                                     .blob_upload(
                                         account_id,
@@ -601,7 +611,7 @@ impl ParseHttp for Server {
                 _ => (),
             },
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             "scim" => {
@@ -659,6 +669,19 @@ impl ParseHttp for Server {
                         .handle_autoconfig_request(req.uri().query())
                         .await
                         .map(|resource| resource.into_http_response().with_sandbox_policy());
+                }
+            }
+            "calendar" if req.method() == Method::GET && path.clone().next() == Some("rsvp") => {
+                self.is_http_anonymous_request_allowed(session.remote_ip)
+                    .await?;
+                let params = UrlParams::new(req.uri().query());
+                if let Some(location) =
+                    legacy_rsvp_url(self, params.get("i").unwrap_or_default(), params.get("m"))
+                {
+                    return Ok(HttpResponse::new(StatusCode::SEE_OTHER)
+                        .with_header(header::LOCATION, location)
+                        .with_header(header::REFERRER_POLICY, "no-referrer")
+                        .with_no_store());
                 }
             }
             "rsvp" if req.method() == Method::GET => {
@@ -763,7 +786,7 @@ impl ParseHttp for Server {
                         return self.handle_branding_request(&req).await;
                     }
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     Some("image") => {
@@ -843,7 +866,7 @@ impl ParseHttp for Server {
                 _ => (),
             },
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             "logo" if self.is_enterprise_edition() => {

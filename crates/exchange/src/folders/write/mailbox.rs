@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -59,12 +59,14 @@ enum ReservedNames {
     Allow,
 }
 
-pub(super) async fn notes(
+pub(super) async fn role_mailbox(
     server: &Server,
     access_token: &AccessToken,
     account_id: u32,
+    folder: SpecialFolder,
+    role: SpecialUse,
 ) -> trc::Result<Result<FolderRef, FolderWriteError>> {
-    if let Some(first) = first_memos(server, account_id).await? {
+    if let Some(first) = first_with_role(server, account_id, role).await? {
         return Ok(Ok(WritableFolder::Mailbox.folder_ref(first)));
     }
     let result = create(
@@ -72,22 +74,22 @@ pub(super) async fn notes(
         access_token,
         account_id,
         None,
-        &special_name(SpecialFolder::Notes),
-        MailboxContent::Role(SpecialUse::Memos),
+        &special_name(folder),
+        MailboxContent::Role(role),
         None,
     )
     .await?;
     let created = match finish(server, account_id, result) {
         Ok(written) => written.folder,
         Err(err @ FolderWriteError::AlreadyExists(_)) => {
-            let holder = first_memos(server, account_id)
+            let holder = first_with_role(server, account_id, role)
                 .await?
                 .map(|first| WritableFolder::Mailbox.folder_ref(first));
             return Ok(holder.ok_or(err));
         }
         Err(err) => return Ok(Err(err)),
     };
-    match first_memos(server, account_id).await? {
+    match first_with_role(server, account_id, role).await? {
         Some(first) if first != created.id => {
             if server
                 .mailbox_destroy(account_id, created.id, access_token, false, None)
@@ -142,7 +144,7 @@ pub(super) async fn sync_issues(
     }))
 }
 
-async fn special_mailbox(
+pub(super) async fn special_mailbox(
     server: &Server,
     access_token: &AccessToken,
     account_id: u32,
@@ -189,7 +191,7 @@ async fn special_mailbox(
                             .into_err()
                             .account_id(account_id)
                             .document_id(created)
-                            .details("MAPI logon kept a duplicate Sync Issues mailbox")
+                            .details("Kept a duplicate special mailbox")
                             .caused_by(trc::location!())
                     );
                 }
@@ -225,7 +227,11 @@ async fn first_named(
         .min())
 }
 
-async fn first_memos(server: &Server, account_id: u32) -> trc::Result<Option<u32>> {
+async fn first_with_role(
+    server: &Server,
+    account_id: u32,
+    role: SpecialUse,
+) -> trc::Result<Option<u32>> {
     Ok(server
         .get_cached_messages(account_id)
         .await
@@ -233,7 +239,7 @@ async fn first_memos(server: &Server, account_id: u32) -> trc::Result<Option<u32
         .mailboxes
         .items
         .iter()
-        .filter(|mailbox| mailbox.role == SpecialUse::Memos)
+        .filter(|mailbox| mailbox.role == role)
         .map(|mailbox| mailbox.document_id)
         .min())
 }

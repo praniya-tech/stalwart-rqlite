@@ -1,15 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
 use super::propfind::PrincipalPropFind;
 use common::{Server, auth::AccessToken};
-use dav_proto::schema::{
-    property::{DavProperty, PrincipalProperty, WebDavProperty},
-    request::{FilterTest, PrincipalPropertySearch, PropFind},
-    response::MultiStatus,
+use dav_proto::{
+    Return,
+    schema::{
+        property::{DavProperty, PrincipalProperty, WebDavProperty},
+        request::{FilterTest, PrincipalPropertySearch, PropFind},
+        response::MultiStatus,
+    },
 };
 use groupware::strip_mailto_scheme;
 use http_proto::HttpResponse;
@@ -79,6 +82,7 @@ impl PrincipalPropSearch for Server {
                     Collection::Principal,
                     ids.into_iter(),
                     &request,
+                    Return::Default,
                     &mut response,
                 )
                 .await?;
@@ -107,7 +111,7 @@ impl PrincipalPropSearch for Server {
                         .caused_by(trc::location!())?
                     {
                         // SPDX-SnippetBegin
-                        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                         // SPDX-License-Identifier: LicenseRef-SEL
                         #[cfg(feature = "enterprise")]
                         let is_allowed = access_token.tenant_id().is_none()
@@ -141,7 +145,7 @@ impl PrincipalPropSearch for Server {
                 };
                 let query = RegistryQuery::new(ObjectType::Account);
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 let query = query.with_tenant(access_token.tenant_id());
@@ -162,7 +166,7 @@ impl PrincipalPropSearch for Server {
 
         let query = RegistryQuery::new(ObjectType::Account);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let query = query.with_tenant(access_token.tenant_id());

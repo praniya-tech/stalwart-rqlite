@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -93,6 +93,7 @@ impl PrincipalMatching for Server {
             resource.collection,
             RoaringBitmap::from_iter(access_token.all_ids()).into_iter(),
             &request,
+            headers.ret,
             &mut response,
         )
         .await?;

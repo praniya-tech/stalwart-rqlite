@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -310,6 +310,7 @@ impl DavAclHandler for Server {
                 Collection::Principal,
                 account_ids.into_iter(),
                 &request,
+                headers.ret,
                 &mut response,
             )
             .await?;
@@ -335,7 +336,7 @@ impl DavAclHandler for Server {
         }
         let mut grants = Vec::with_capacity(acl.aces.len());
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let mut owner_tenant_id = None;
@@ -490,7 +491,7 @@ impl DavAclHandler for Server {
                 })?;
 
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             {
@@ -604,7 +605,7 @@ fn is_principal_id_href(href: &str) -> bool {
 
 fn may_resolve_principal_id(server: &Server, access_token: &AccessToken, account_id: u32) -> bool {
     access_token.has_account_access(account_id)
-        || access_token.has_permission(Permission::SysAccountQuery)
+        || access_token.may_query_any_account()
         || (server.core.groupware.allow_directory_query
             && access_token.has_permission(Permission::DavPrincipalList))
 }
@@ -628,7 +629,12 @@ impl Privileges for AccessToken {
         if self.is_member(account_id) {
             Privilege::all(is_calendar)
         } else {
-            current_user_privilege_set(grants.effective_acl(self))
+            let acl = grants.effective_acl(self);
+            let mut privileges = current_user_privilege_set(acl);
+            if is_calendar && acl.contains(Acl::Read) && !acl.contains(Acl::Modify) {
+                privileges.push(Privilege::WriteProperties);
+            }
+            privileges
         }
     }
 }

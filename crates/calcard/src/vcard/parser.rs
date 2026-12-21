@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -495,24 +495,24 @@ impl Parser<'_> {
                             {
                                 params.encoding = Some(Encoding::Base64);
                             } else {
+                                let repeats = self
+                                    .name_budget
+                                    .take(param_name.len(), self.token_buf.len().saturating_sub(1));
                                 let name = VCardParameterName::Other(name_token.into_string());
-                                let mut tokens = self.token_buf.drain(..);
-                                match tokens.next_back() {
-                                    Some(last) => {
-                                        param_values.extend(tokens.map(|token| {
-                                            VCardParameter::new(
-                                                name.clone(),
-                                                VCardParameterValue::Text(token.into_string()),
-                                            )
-                                        }));
-                                        param_values.push(VCardParameter::new(
-                                            name,
-                                            VCardParameterValue::Text(last.into_string()),
-                                        ));
-                                    }
-                                    None => param_values
-                                        .push(VCardParameter::new(name, VCardParameterValue::Null)),
-                                }
+                                let mut values = self
+                                    .token_buf
+                                    .drain(..)
+                                    .map(|token| VCardParameterValue::Text(token.into_string()));
+                                param_values.extend(
+                                    values
+                                        .by_ref()
+                                        .take(repeats)
+                                        .map(|value| VCardParameter::new(name.clone(), value)),
+                                );
+                                param_values.push(VCardParameter::new(
+                                    name,
+                                    values.next().unwrap_or(VCardParameterValue::Null),
+                                ));
                             }
                         }
                     },
@@ -665,45 +665,34 @@ impl Token<'_> {
     }
 
     pub(crate) fn into_vcard_date(self) -> std::result::Result<PartialDateTime, String> {
-        let mut dt = PartialDateTime::default();
-        dt.parse_vcard_date(&mut self.text.iter().peekable());
-        if !dt.is_null() {
-            Ok(dt)
-        } else {
-            Err(self.into_string())
-        }
+        self.into_vcard_partial_date(PartialDateTime::parse_vcard_date)
     }
 
     pub(crate) fn into_vcard_date_and_or_datetime(
         self,
     ) -> std::result::Result<PartialDateTime, String> {
-        let mut dt = PartialDateTime::default();
-        dt.parse_vcard_date_and_or_time(&mut self.text.iter().peekable());
-        if !dt.is_null() {
-            Ok(dt)
-        } else {
-            Err(self.into_string())
-        }
+        self.into_vcard_partial_date(PartialDateTime::parse_vcard_date_and_or_time)
     }
 
     pub(crate) fn into_vcard_date_time(self) -> std::result::Result<PartialDateTime, String> {
-        let mut dt = PartialDateTime::default();
-        dt.parse_vcard_date_time(&mut self.text.iter().peekable());
-        if !dt.is_null() {
-            Ok(dt)
-        } else {
-            Err(self.into_string())
-        }
+        self.into_vcard_partial_date(PartialDateTime::parse_vcard_date_time)
     }
 
     pub(crate) fn into_vcard_time(self) -> std::result::Result<PartialDateTime, String> {
-        let mut dt = PartialDateTime::default();
-        dt.parse_vcard_time(&mut self.text.iter().peekable(), false);
-        if !dt.is_null() {
-            Ok(dt)
-        } else {
-            Err(self.into_string())
-        }
+        self.into_vcard_partial_date(|dt, iter| dt.parse_vcard_time(iter, false))
+    }
+
+    fn into_vcard_partial_date(
+        self,
+        parse: impl FnOnce(&mut PartialDateTime, &mut Peekable<Iter<'_, u8>>),
+    ) -> std::result::Result<PartialDateTime, String> {
+        PartialDateTime::parse_complete(&self.text, parse)
+            .or_else(|| {
+                let mut dt = PartialDateTime::default();
+                dt.parse_vcard_date_legacy(&mut self.text.iter().peekable())
+                    .then_some(dt)
+            })
+            .ok_or_else(|| self.into_string())
     }
 
     pub(crate) fn into_vcard_timestamp_or_legacy(
@@ -729,7 +718,11 @@ impl Token<'_> {
         if dt.parse_vcard_date_legacy(&mut self.text.iter().peekable()) {
             Ok(dt)
         } else {
-            self.into_vcard_date_and_or_datetime()
+            PartialDateTime::parse_complete(
+                &self.text,
+                PartialDateTime::parse_vcard_date_and_or_time,
+            )
+            .ok_or_else(|| self.into_string())
         }
     }
 
@@ -870,6 +863,10 @@ impl PartialDateTime {
         if self.year.is_some() && iter.peek() == Some(&&b'-') {
             iter.next();
             parse_small_digits(iter, &mut self.month, 2, true);
+            if self.month.is_some() && iter.peek() == Some(&&b'-') {
+                iter.next();
+                parse_small_digits(iter, &mut self.day, 2, false);
+            }
         } else {
             parse_small_digits(iter, &mut self.month, 2, true);
             if self.year.is_none() && self.month.is_some() && iter.peek() == Some(&&b'-') {
@@ -891,6 +888,9 @@ impl PartialDateTime {
                 Some(b'0'..=b'9') => {
                     notrunc = true;
                     parse_small_digits(iter, part, 2, false);
+                    if iter.peek() == Some(&&b':') {
+                        iter.next();
+                    }
                 }
                 Some(b'-') if !notrunc => {
                     iter.next();

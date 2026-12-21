@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -1373,7 +1373,7 @@ impl QueuedMessage {
                         }
                     };
                     let tls_connector = if dane_policy.is_some()
-                        || dane_requires_encryption
+                        || (dane_requires_encryption && !is_mta_sts_enforced)
                         || remote_host.allow_invalid_certs()
                         || (tls_strategy.allow_invalid_certs && !is_mta_sts_enforced)
                     {

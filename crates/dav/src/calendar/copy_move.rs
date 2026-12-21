@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -31,7 +31,7 @@ use groupware::{
         CALENDAR_SUBSCRIBED, Calendar, CalendarEvent, CalendarEventContent, CalendarPreferences,
         EVENT_HAS_ALARMS, Timezone,
         alerts::{CalendarSettings, DefaultAlertsResolver},
-        attendee_view::{AttendeeViewResolver, AttendeeViewTarget},
+        attendee_view::{AttendeeView, AttendeeViewResolver, AttendeeViewTarget},
         identity::{CalendarAddresses, ParticipantIdentityAddresses},
         privacy::{EventPrivacy, EventViewer},
         rights::{EventAcl, StoredEventOwnership},
@@ -869,6 +869,23 @@ async fn move_event(
             to_calendar_id,
             Some(event.inner.uid.as_str()).filter(|uid| !uid.is_empty()),
         )?;
+    }
+    if from_account_id == to_account_id
+        && from_calendar_id != to_calendar_id
+        && AttendeeView::is_widened_by_refiling(
+            event.inner.flags.to_native(),
+            EventViewer::of(access_token, from_account_id),
+            to_resources,
+            access_token,
+            event.inner.calendar_ids(),
+            event
+                .inner
+                .calendar_ids()
+                .filter(|calendar_id| *calendar_id != from_calendar_id)
+                .chain([to_calendar_id]),
+        )
+    {
+        return Err(DavError::Code(StatusCode::FORBIDDEN));
     }
     let checked_content = if from_account_id != to_account_id || from_calendar_id != to_calendar_id
     {

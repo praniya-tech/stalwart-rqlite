@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -349,7 +349,7 @@ impl ObjectImpl for AcmeProvider {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -376,7 +376,7 @@ impl ObjectImpl for AcmeProvider {
         }
         i.text(Property::Text, &self.directory);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -396,7 +396,7 @@ impl Pickle for AcmeProvider {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -422,7 +422,7 @@ impl Pickle for AcmeProvider {
         self.caa_identities.pickle(out);
         self.renew_before.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -491,7 +491,7 @@ impl Pickle for AcmeProvider {
             AcmeRenewBefore::R23
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Id> = if block.has(9) {
@@ -531,7 +531,7 @@ impl Pickle for AcmeProvider {
             caa_identities: field7,
             renew_before: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field9,
@@ -556,7 +556,7 @@ impl Default for AcmeProvider {
             caa_identities: Default::default(),
             renew_before: AcmeRenewBefore::R23,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -607,7 +607,7 @@ impl IntoValue for AcmeProvider {
             self.renew_before.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -658,7 +658,7 @@ impl RegistryJsonPropertyPatch for AcmeProvider {
             Some(Property::CaaIdentities) => pointer.assert_server_set(),
             Some(Property::RenewBefore) => self.renew_before.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -1085,7 +1085,7 @@ impl RegistryJsonPropertyPatch for AddressBook {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for AiModel {
@@ -5489,7 +5489,7 @@ impl RegistryJsonPropertyPatch for Application {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ArchivedCalendarEvent {
@@ -6549,7 +6549,7 @@ impl ObjectImpl for ArfExternalReport {
             errors.push(ValidationError::invalid(Property::ExpiresAt, value));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -6564,7 +6564,7 @@ impl ObjectImpl for ArfExternalReport {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -6577,7 +6577,7 @@ impl Pickle for ArfExternalReport {
         #[cfg_attr(not(feature = "enterprise"), allow(unused_mut))]
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -6592,7 +6592,7 @@ impl Pickle for ArfExternalReport {
         self.received_at.pickle(out);
         self.expires_at.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -6638,7 +6638,7 @@ impl Pickle for ArfExternalReport {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -6660,7 +6660,7 @@ impl Pickle for ArfExternalReport {
             received_at: field4,
             expires_at: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -6679,7 +6679,7 @@ impl Default for ArfExternalReport {
             received_at: Default::default(),
             expires_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -6702,7 +6702,7 @@ impl IntoValue for ArfExternalReport {
         map.insert_unchecked(Property::ReceivedAt, self.received_at.into_value_with(opts));
         map.insert_unchecked(Property::ExpiresAt, self.expires_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -6732,7 +6732,7 @@ impl RegistryJsonPropertyPatch for ArfExternalReport {
             Some(Property::ReceivedAt) => self.received_at.patch(pointer, value),
             Some(Property::ExpiresAt) => self.expires_at.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -7429,7 +7429,7 @@ impl ObjectImpl for Asn {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -7723,7 +7723,7 @@ impl AsnResource {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -7900,7 +7900,7 @@ impl ObjectImpl for Authentication {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.default_tenant_role_ids;
@@ -7961,7 +7961,7 @@ impl ObjectImpl for Authentication {
             i.foreign_key(ObjectType::Role, Some(*id), None);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         for id in self.default_tenant_role_ids.iter() {
@@ -7999,7 +7999,7 @@ impl Pickle for Authentication {
         self.default_user_role_ids.pickle(out);
         self.default_group_role_ids.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.default_tenant_role_ids.pickle(out);
@@ -8054,7 +8054,7 @@ impl Pickle for Authentication {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Map<Id> = if block.has(3) {
@@ -8135,7 +8135,7 @@ impl Pickle for Authentication {
             default_user_role_ids: field1,
             default_group_role_ids: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             default_tenant_role_ids: field3,
@@ -8160,7 +8160,7 @@ impl Default for Authentication {
             default_user_role_ids: Default::default(),
             default_group_role_ids: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             default_tenant_role_ids: Default::default(),
@@ -8198,7 +8198,7 @@ impl IntoValue for Authentication {
             self.default_group_role_ids.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -8259,7 +8259,7 @@ impl RegistryJsonPropertyPatch for Authentication {
                 self.default_group_role_ids.patch(pointer, value)
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::DefaultTenantRoleIds) => {
@@ -8435,7 +8435,7 @@ impl AzureAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -8598,7 +8598,7 @@ impl AzureAuthClientSecret {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -8784,7 +8784,7 @@ impl AzureAuthSasToken {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -8861,7 +8861,7 @@ impl AzureAuthSharedKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -9096,7 +9096,7 @@ impl AzureStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -9277,7 +9277,7 @@ impl BackupTarget {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -9463,7 +9463,7 @@ impl ObjectImpl for BlobStore {
         match self {
             BlobStore::Default => true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Sharded(inner) => inner.validate(errors),
@@ -9475,7 +9475,7 @@ impl ObjectImpl for BlobStore {
             BlobStore::PostgreSql(inner) => inner.validate(errors),
             BlobStore::MySql(inner) => inner.validate(errors),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Mirrored(inner) => inner.validate(errors),
@@ -9486,7 +9486,7 @@ impl ObjectImpl for BlobStore {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -9518,7 +9518,7 @@ impl Pickle for BlobStore {
                 0u16.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Sharded(inner) => {
@@ -9551,7 +9551,7 @@ impl Pickle for BlobStore {
                 inner.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Mirrored(inner) => {
@@ -9568,7 +9568,7 @@ impl Pickle for BlobStore {
         match u16::unpickle(stream)? {
             0 => Some(BlobStore::Default),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             1 => Pickle::unpickle(stream).map(BlobStore::Sharded),
@@ -9580,7 +9580,7 @@ impl Pickle for BlobStore {
             6 => Pickle::unpickle(stream).map(BlobStore::PostgreSql),
             7 => Pickle::unpickle(stream).map(BlobStore::MySql),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             8 => Pickle::unpickle(stream).map(BlobStore::Mirrored),
@@ -9603,7 +9603,7 @@ impl IntoValue for BlobStore {
                 JmapValue::Object(obj)
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Sharded(obj) => {
@@ -9657,7 +9657,7 @@ impl IntoValue for BlobStore {
                 obj
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Mirrored(obj) => {
@@ -9681,7 +9681,7 @@ impl RegistryJsonPatch for BlobStore {
             match object_type(&pointer, &value)? {
                 BlobStoreType::Default => *self = BlobStore::Default,
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 BlobStoreType::Sharded => *self = BlobStore::Sharded(Default::default()),
@@ -9693,7 +9693,7 @@ impl RegistryJsonPatch for BlobStore {
                 BlobStoreType::PostgreSql => *self = BlobStore::PostgreSql(Default::default()),
                 BlobStoreType::MySql => *self = BlobStore::MySql(Default::default()),
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 BlobStoreType::Mirrored => *self = BlobStore::Mirrored(Default::default()),
@@ -9703,7 +9703,7 @@ impl RegistryJsonPatch for BlobStore {
         match self {
             BlobStore::Default => pointer.assert_eof(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Sharded(inner) => inner.patch(pointer, value),
@@ -9715,7 +9715,7 @@ impl RegistryJsonPatch for BlobStore {
             BlobStore::PostgreSql(inner) => inner.patch(pointer, value),
             BlobStore::MySql(inner) => inner.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Mirrored(inner) => inner.patch(pointer, value),
@@ -9729,7 +9729,7 @@ impl BlobStore {
         match self {
             BlobStore::Default => BlobStoreType::Default,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Sharded(_) => BlobStoreType::Sharded,
@@ -9741,7 +9741,7 @@ impl BlobStore {
             BlobStore::PostgreSql(_) => BlobStoreType::PostgreSql,
             BlobStore::MySql(_) => BlobStoreType::MySql,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             BlobStore::Mirrored(_) => BlobStoreType::Mirrored,
@@ -9751,7 +9751,7 @@ impl BlobStore {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl BlobStoreBase {
@@ -9949,7 +9949,7 @@ impl BlobStoreSwap {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -10092,7 +10092,7 @@ impl BlobSwapStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -16519,7 +16519,7 @@ impl ObjectImpl for Bootstrap {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -16637,7 +16637,7 @@ impl Brand {
     fn validate(&self, errors: &mut Vec<ValidationError>) -> bool {
         let neb = errors.len();
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -16726,7 +16726,7 @@ impl Pickle for Brand {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.display_name.is_some() {
@@ -16772,7 +16772,7 @@ impl Pickle for Brand {
             bitmap |= 1 << 10;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.hide_powered_by.is_some() {
@@ -16781,7 +16781,7 @@ impl Pickle for Brand {
         // SPDX-SnippetEnd
         let block = crate::pickle::begin_block(out, 14, 12, bitmap);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -16828,7 +16828,7 @@ impl Pickle for Brand {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.hide_powered_by {
@@ -16842,7 +16842,7 @@ impl Pickle for Brand {
     fn unpickle(stream: &mut crate::pickle::PickledStream<'_>) -> Option<Self> {
         let block = stream.open_block()?;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field0: Option<String> = if block.has(0) {
@@ -16856,7 +16856,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field1: Option<String> = if block.has(1) {
@@ -16870,7 +16870,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<String> = if block.has(2) {
@@ -16884,7 +16884,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<String> = if block.has(3) {
@@ -16898,7 +16898,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<String> = if block.has(4) {
@@ -16912,7 +16912,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<String> = if block.has(5) {
@@ -16926,7 +16926,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<BrandFont> = if block.has(6) {
@@ -16940,7 +16940,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<BrandCorners> = if block.has(7) {
@@ -16954,7 +16954,7 @@ impl Pickle for Brand {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<BrandColorScheme> = if block.has(8) {
@@ -16991,7 +16991,7 @@ impl Pickle for Brand {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field12: Option<bool> = if block.has(12) {
@@ -17012,7 +17012,7 @@ impl Pickle for Brand {
         stream.close_block(block);
         Some(Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             display_name: field0,
@@ -17037,7 +17037,7 @@ impl Pickle for Brand {
             links: field10,
             cookie_notice: field11,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hide_powered_by: field12,
@@ -17051,7 +17051,7 @@ impl Default for Brand {
     fn default() -> Self {
         Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             display_name: Default::default(),
@@ -17076,7 +17076,7 @@ impl Default for Brand {
             links: Default::default(),
             cookie_notice: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hide_powered_by: Default::default(),
@@ -17094,7 +17094,7 @@ impl IntoValue for Brand {
     fn into_value_with(self, opts: ValueOptions) -> JmapValue<'static> {
         let mut map = jmap_tools::Map::with_capacity(16);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -17134,7 +17134,7 @@ impl IntoValue for Brand {
             self.cookie_notice.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -17158,7 +17158,7 @@ impl RegistryJsonPropertyPatch for Brand {
     ) -> PatchResult<'x> {
         match pointer.next_property() {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::DisplayName) => self.display_name.patch(
@@ -17188,7 +17188,7 @@ impl RegistryJsonPropertyPatch for Brand {
             Some(Property::Links) => self.links.patch(pointer, value),
             Some(Property::CookieNotice) => self.cookie_notice.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::HidePoweredBy) => self.hide_powered_by.patch(pointer, value),
@@ -17207,7 +17207,7 @@ impl BrandText {
     fn validate(&self, errors: &mut Vec<ValidationError>) -> bool {
         let neb = errors.len();
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -17243,7 +17243,7 @@ impl Pickle for BrandText {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.display_name.is_some() {
@@ -17258,7 +17258,7 @@ impl Pickle for BrandText {
         }
         let block = crate::pickle::begin_block(out, 3, 3, bitmap);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -17277,7 +17277,7 @@ impl Pickle for BrandText {
     fn unpickle(stream: &mut crate::pickle::PickledStream<'_>) -> Option<Self> {
         let block = stream.open_block()?;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field0: Option<String> = if block.has(0) {
@@ -17311,7 +17311,7 @@ impl Pickle for BrandText {
         stream.close_block(block);
         Some(Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             display_name: field0,
@@ -17326,7 +17326,7 @@ impl Default for BrandText {
     fn default() -> Self {
         Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             display_name: Default::default(),
@@ -17345,7 +17345,7 @@ impl IntoValue for BrandText {
     fn into_value_with(self, opts: ValueOptions) -> JmapValue<'static> {
         let mut map = jmap_tools::Map::with_capacity(5);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -17370,7 +17370,7 @@ impl RegistryJsonPropertyPatch for BrandText {
     ) -> PatchResult<'x> {
         match pointer.next_property() {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::DisplayName) => self.display_name.patch(
@@ -17399,7 +17399,7 @@ impl ObjectImpl for Branding {
     fn validate(&self, errors: &mut Vec<ValidationError>) -> bool {
         let neb = errors.len();
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -17490,7 +17490,7 @@ impl Pickle for Branding {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.display_name.is_some() {
@@ -17536,7 +17536,7 @@ impl Pickle for Branding {
             bitmap |= 1 << 10;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.hide_powered_by.is_some() {
@@ -17545,7 +17545,7 @@ impl Pickle for Branding {
         // SPDX-SnippetEnd
         let block = crate::pickle::begin_block(out, 15, 12, bitmap);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.field_access.pickle(out);
@@ -17556,7 +17556,7 @@ impl Pickle for Branding {
             crate::pickle::end_block(out, block);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.display_name {
@@ -17603,7 +17603,7 @@ impl Pickle for Branding {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.hide_powered_by {
@@ -17620,7 +17620,7 @@ impl Pickle for Branding {
         }
         let block = stream.open_block()?;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field0: VecMap<BrandField, BrandFieldAccess> = if block.has(0) {
@@ -17635,7 +17635,7 @@ impl Pickle for Branding {
             stream.close_block(block);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field1: Option<String> = if block.has(1) {
@@ -17649,7 +17649,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<String> = if block.has(2) {
@@ -17663,7 +17663,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<String> = if block.has(3) {
@@ -17677,7 +17677,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<String> = if block.has(4) {
@@ -17691,7 +17691,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<String> = if block.has(5) {
@@ -17705,7 +17705,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<String> = if block.has(6) {
@@ -17719,7 +17719,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<BrandFont> = if block.has(7) {
@@ -17733,7 +17733,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<BrandCorners> = if block.has(8) {
@@ -17747,7 +17747,7 @@ impl Pickle for Branding {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<BrandColorScheme> = if block.has(9) {
@@ -17784,7 +17784,7 @@ impl Pickle for Branding {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field13: Option<bool> = if block.has(13) {
@@ -17805,7 +17805,7 @@ impl Pickle for Branding {
         stream.close_block(block);
         Some(Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             field_access: field0,
@@ -17832,7 +17832,7 @@ impl Pickle for Branding {
             links: field11,
             cookie_notice: field12,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hide_powered_by: field13,
@@ -17846,7 +17846,7 @@ impl Default for Branding {
     fn default() -> Self {
         Self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             field_access: Default::default(),
@@ -17873,7 +17873,7 @@ impl Default for Branding {
             links: Default::default(),
             cookie_notice: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hide_powered_by: Default::default(),
@@ -17891,7 +17891,7 @@ impl IntoValue for Branding {
     fn into_value_with(self, opts: ValueOptions) -> JmapValue<'static> {
         let mut map = jmap_tools::Map::with_capacity(17);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -17936,7 +17936,7 @@ impl IntoValue for Branding {
             self.cookie_notice.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -17960,7 +17960,7 @@ impl RegistryJsonPropertyPatch for Branding {
     ) -> PatchResult<'x> {
         match pointer.next_property() {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::FieldAccess) => self.field_access.patch(pointer, value),
@@ -17992,7 +17992,7 @@ impl RegistryJsonPropertyPatch for Branding {
             Some(Property::Links) => self.links.patch(pointer, value),
             Some(Property::CookieNotice) => self.cookie_notice.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::HidePoweredBy) => self.hide_powered_by.patch(pointer, value),
@@ -18113,7 +18113,7 @@ impl ObjectImpl for Cache {
             errors.push(ValidationError::min_value(Property::Roles, 2048));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.tenants;
@@ -18152,7 +18152,7 @@ impl ObjectImpl for Cache {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -18192,7 +18192,7 @@ impl Pickle for Cache {
         self.accounts.pickle(out);
         self.roles.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.tenants.pickle(out);
@@ -18349,7 +18349,7 @@ impl Pickle for Cache {
             1048576
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field26: u64 = if block.has(26) {
@@ -18432,7 +18432,7 @@ impl Pickle for Cache {
             accounts: field24,
             roles: field25,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenants: field26,
@@ -18480,7 +18480,7 @@ impl Default for Cache {
             accounts: 16777216,
             roles: 1048576,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenants: 1048576,
@@ -18558,7 +18558,7 @@ impl IntoValue for Cache {
         map.insert_unchecked(Property::Accounts, self.accounts.into_value_with(opts));
         map.insert_unchecked(Property::Roles, self.roles.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(Property::Tenants, self.tenants.into_value_with(opts));
@@ -18629,7 +18629,7 @@ impl RegistryJsonPropertyPatch for Cache {
             Some(Property::Accounts) => self.accounts.patch(pointer, value),
             Some(Property::Roles) => self.roles.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::Tenants) => self.tenants.patch(pointer, value),
@@ -18663,7 +18663,7 @@ impl CacheSwap {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -18956,7 +18956,7 @@ impl Pickle for Calendar {
         let field2: u64 = if block.has(2) {
             Pickle::unpickle(stream)?
         } else {
-            20u64
+            100u64
         };
         let field3: u64 = if block.has(3) {
             Pickle::unpickle(stream)?
@@ -19083,7 +19083,7 @@ impl Default for Calendar {
         Self {
             default_display_name: Some("Stalwart Calendar ({account})".to_string()),
             default_href_name: Some("default".to_string()),
-            max_attendees: 20u64,
+            max_attendees: 100u64,
             max_recurrence_expansions: 3000u64,
             max_i_calendar_size: 524288,
             max_calendars: Some(250u64),
@@ -19366,7 +19366,7 @@ impl RegistryJsonPropertyPatch for CalendarAlarm {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::MinTriggerInterval) => self.min_trigger_interval.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(property @ Property::Template) => {
@@ -19514,7 +19514,7 @@ impl ObjectImpl for CalendarScheduling {
         );
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -20154,7 +20154,7 @@ impl RegistryJsonPropertyPatch for CalendarScheduling {
             Some(Property::MaxItipSize) => self.max_itip_size.patch(pointer, value),
             Some(Property::MaxRecipients) => self.max_recipients.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(property @ Property::EmailTemplate) => {
@@ -20414,7 +20414,7 @@ impl ObjectImpl for Certificate {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -21855,7 +21855,7 @@ impl ObjectImpl for Coordinator {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -22808,7 +22808,7 @@ impl ObjectImpl for DataRetention {
         let value = &self.backup_schedule;
         value.validate(errors);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.metrics_collection_interval;
@@ -22822,7 +22822,7 @@ impl ObjectImpl for DataRetention {
         i.foreign_key(ObjectType::SymmetricKey, self.backup_encryption_key, None);
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -22851,7 +22851,7 @@ impl Pickle for DataRetention {
             bitmap |= 1 << 4;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.archive_deleted_emails_for.is_some() {
@@ -22866,7 +22866,7 @@ impl Pickle for DataRetention {
             bitmap |= 1 << 7;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.hold_traces_for.is_some() {
@@ -22881,7 +22881,7 @@ impl Pickle for DataRetention {
             bitmap |= 1 << 10;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.archive_deleted_events_for.is_some() {
@@ -22926,7 +22926,7 @@ impl Pickle for DataRetention {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.archive_deleted_emails_for {
@@ -22941,7 +22941,7 @@ impl Pickle for DataRetention {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.hold_traces_for {
@@ -22967,7 +22967,7 @@ impl Pickle for DataRetention {
         self.backup_schedule.pickle(out);
         self.backup_verify.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.archive_deleted_events_for {
@@ -23070,7 +23070,7 @@ impl Pickle for DataRetention {
             Some(10000u64)
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<Duration> = if block.has(8) {
@@ -23084,7 +23084,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Duration> = if block.has(9) {
@@ -23107,7 +23107,7 @@ impl Pickle for DataRetention {
             Some(Duration::from_millis(2592000000))
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field11: Option<Duration> = if block.has(11) {
@@ -23121,7 +23121,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field12: Option<Duration> = if block.has(12) {
@@ -23135,7 +23135,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field13: Cron = if block.has(13) {
@@ -23182,7 +23182,7 @@ impl Pickle for DataRetention {
             BackupVerifyMode::Size
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field19: Option<Duration> = if block.has(19) {
@@ -23196,7 +23196,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field20: Option<Duration> = if block.has(20) {
@@ -23210,7 +23210,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field21: Option<Duration> = if block.has(21) {
@@ -23224,7 +23224,7 @@ impl Pickle for DataRetention {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field22: Option<Duration> = if block.has(22) {
@@ -23266,7 +23266,7 @@ impl Pickle for DataRetention {
             blob_cleanup_schedule: field6,
             max_changes_history: field7,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             archive_deleted_emails_for: field8,
@@ -23275,7 +23275,7 @@ impl Pickle for DataRetention {
             // SPDX-SnippetEnd
             hold_mta_reports_for: field10,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hold_traces_for: field11,
@@ -23290,7 +23290,7 @@ impl Pickle for DataRetention {
             backup_schedule: field17,
             backup_verify: field18,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             archive_deleted_events_for: field19,
@@ -23328,7 +23328,7 @@ impl Default for DataRetention {
             }),
             max_changes_history: Some(10000u64),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             archive_deleted_emails_for: Default::default(),
@@ -23345,7 +23345,7 @@ impl Default for DataRetention {
             // SPDX-SnippetEnd
             hold_mta_reports_for: Some(Duration::from_millis(2592000000)),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             hold_traces_for: Some(Duration::from_millis(2592000000)),
@@ -23363,7 +23363,7 @@ impl Default for DataRetention {
             hold_bookings_for: Some(Duration::from_millis(2678400000)),
             hold_polls_for: Some(Duration::from_millis(2592000000)),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             metrics_collection_interval: Cron::Hourly(CronHourly { minute: 0u64 }),
@@ -23412,7 +23412,7 @@ impl IntoValue for DataRetention {
             self.max_changes_history.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -23450,7 +23450,7 @@ impl IntoValue for DataRetention {
             self.hold_mta_reports_for.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -23492,7 +23492,7 @@ impl IntoValue for DataRetention {
             self.hold_polls_for.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -23526,7 +23526,7 @@ impl RegistryJsonPropertyPatch for DataRetention {
             Some(Property::BlobCleanupSchedule) => self.blob_cleanup_schedule.patch(pointer, value),
             Some(Property::MaxChangesHistory) => self.max_changes_history.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ArchiveDeletedEmailsFor) => {
@@ -23555,7 +23555,7 @@ impl RegistryJsonPropertyPatch for DataRetention {
             // SPDX-SnippetEnd
             Some(Property::HoldMtaReportsFor) => self.hold_mta_reports_for.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::HoldTracesFor) => self.hold_traces_for.patch(pointer, value),
@@ -23570,7 +23570,7 @@ impl RegistryJsonPropertyPatch for DataRetention {
             Some(Property::HoldBookingsFor) => self.hold_bookings_for.patch(pointer, value),
             Some(Property::HoldPollsFor) => self.hold_polls_for.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MetricsCollectionInterval) => {
@@ -23605,7 +23605,7 @@ impl ObjectImpl for DataStore {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -23860,7 +23860,7 @@ impl ObjectImpl for Directory {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -23985,7 +23985,7 @@ impl DirectoryBootstrap {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -24107,7 +24107,7 @@ impl Dkim1Signature {
             errors.push(ValidationError::required(Property::DomainId));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -24136,7 +24136,7 @@ impl Dkim1Signature {
         i.foreign_key(ObjectType::Domain, self.domain_id.into(), None);
         i.search(Property::DomainId, &self.domain_id);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -24147,7 +24147,7 @@ impl Dkim1Signature {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -24178,7 +24178,7 @@ impl Pickle for Dkim1Signature {
             bitmap |= 1 << 4;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -24206,7 +24206,7 @@ impl Pickle for Dkim1Signature {
         }
         self.domain_id.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -24288,7 +24288,7 @@ impl Pickle for Dkim1Signature {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Id> = if block.has(9) {
@@ -24337,7 +24337,7 @@ impl Pickle for Dkim1Signature {
             third_party_hash: field7,
             domain_id: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field9,
@@ -24369,7 +24369,7 @@ impl Default for Dkim1Signature {
             third_party_hash: Default::default(),
             domain_id: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -24405,7 +24405,7 @@ impl IntoValue for Dkim1Signature {
         );
         map.insert_unchecked(Property::DomainId, self.domain_id.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -24448,7 +24448,7 @@ impl RegistryJsonPropertyPatch for Dkim1Signature {
             Some(Property::ThirdPartyHash) => self.third_party_hash.patch(pointer, value),
             Some(Property::DomainId) => self.domain_id.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -24484,7 +24484,7 @@ impl Dkim2Signature {
             errors.push(ValidationError::required(Property::DomainId));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -24513,7 +24513,7 @@ impl Dkim2Signature {
         i.foreign_key(ObjectType::Domain, self.domain_id.into(), None);
         i.search(Property::DomainId, &self.domain_id);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -24524,7 +24524,7 @@ impl Dkim2Signature {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -24540,7 +24540,7 @@ impl Pickle for Dkim2Signature {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -24556,7 +24556,7 @@ impl Pickle for Dkim2Signature {
         self.private_key.pickle(out);
         self.domain_id.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -24595,7 +24595,7 @@ impl Pickle for Dkim2Signature {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -24639,7 +24639,7 @@ impl Pickle for Dkim2Signature {
             private_key: field2,
             domain_id: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -24660,7 +24660,7 @@ impl Default for Dkim2Signature {
             private_key: Default::default(),
             domain_id: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -24688,7 +24688,7 @@ impl IntoValue for Dkim2Signature {
         map.insert_unchecked(Property::PrivateKey, self.private_key.into_value_with(opts));
         map.insert_unchecked(Property::DomainId, self.domain_id.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -24720,7 +24720,7 @@ impl RegistryJsonPropertyPatch for Dkim2Signature {
             Some(Property::PublicKey) => pointer.assert_server_set(),
             Some(Property::DomainId) => self.domain_id.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -25249,7 +25249,7 @@ impl ObjectImpl for DkimSignature {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -25643,7 +25643,7 @@ impl ObjectImpl for DmarcExternalReport {
             errors.push(ValidationError::invalid(Property::ExpiresAt, value));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -25658,7 +25658,7 @@ impl ObjectImpl for DmarcExternalReport {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -25671,7 +25671,7 @@ impl Pickle for DmarcExternalReport {
         #[cfg_attr(not(feature = "enterprise"), allow(unused_mut))]
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -25686,7 +25686,7 @@ impl Pickle for DmarcExternalReport {
         self.received_at.pickle(out);
         self.expires_at.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -25732,7 +25732,7 @@ impl Pickle for DmarcExternalReport {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -25754,7 +25754,7 @@ impl Pickle for DmarcExternalReport {
             received_at: field4,
             expires_at: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -25773,7 +25773,7 @@ impl Default for DmarcExternalReport {
             received_at: Default::default(),
             expires_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -25796,7 +25796,7 @@ impl IntoValue for DmarcExternalReport {
         map.insert_unchecked(Property::ReceivedAt, self.received_at.into_value_with(opts));
         map.insert_unchecked(Property::ExpiresAt, self.expires_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -25826,7 +25826,7 @@ impl RegistryJsonPropertyPatch for DmarcExternalReport {
             Some(Property::ReceivedAt) => self.received_at.patch(pointer, value),
             Some(Property::ExpiresAt) => self.expires_at.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -28900,7 +28900,7 @@ impl ObjectImpl for DnsServer {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -30114,7 +30114,7 @@ impl DnsServerAlidns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30129,7 +30129,7 @@ impl DnsServerAlidns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -30140,7 +30140,7 @@ impl DnsServerAlidns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -30165,7 +30165,7 @@ impl Pickle for DnsServerAlidns {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -30187,7 +30187,7 @@ impl Pickle for DnsServerAlidns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30245,7 +30245,7 @@ impl Pickle for DnsServerAlidns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -30296,7 +30296,7 @@ impl Pickle for DnsServerAlidns {
             line: field4,
             description: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -30320,7 +30320,7 @@ impl Default for DnsServerAlidns {
             line: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -30357,7 +30357,7 @@ impl IntoValue for DnsServerAlidns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -30405,7 +30405,7 @@ impl RegistryJsonPropertyPatch for DnsServerAlidns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -30440,7 +30440,7 @@ impl DnsServerAutodns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30455,7 +30455,7 @@ impl DnsServerAutodns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -30466,7 +30466,7 @@ impl DnsServerAutodns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -30485,7 +30485,7 @@ impl Pickle for DnsServerAutodns {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -30503,7 +30503,7 @@ impl Pickle for DnsServerAutodns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30547,7 +30547,7 @@ impl Pickle for DnsServerAutodns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -30596,7 +30596,7 @@ impl Pickle for DnsServerAutodns {
             context: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -30618,7 +30618,7 @@ impl Default for DnsServerAutodns {
             context: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -30647,7 +30647,7 @@ impl IntoValue for DnsServerAutodns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -30689,7 +30689,7 @@ impl RegistryJsonPropertyPatch for DnsServerAutodns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -30736,7 +30736,7 @@ impl DnsServerAzureDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30751,7 +30751,7 @@ impl DnsServerAzureDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -30762,7 +30762,7 @@ impl DnsServerAzureDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -30778,7 +30778,7 @@ impl Pickle for DnsServerAzureDns {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -30797,7 +30797,7 @@ impl Pickle for DnsServerAzureDns {
         self.environment.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -30852,7 +30852,7 @@ impl Pickle for DnsServerAzureDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -30904,7 +30904,7 @@ impl Pickle for DnsServerAzureDns {
             environment: field5,
             description: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -30929,7 +30929,7 @@ impl Default for DnsServerAzureDns {
             environment: AzureEnvironment::Public,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -30973,7 +30973,7 @@ impl IntoValue for DnsServerAzureDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -31024,7 +31024,7 @@ impl RegistryJsonPropertyPatch for DnsServerAzureDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -31059,7 +31059,7 @@ impl DnsServerBaiduCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -31074,7 +31074,7 @@ impl DnsServerBaiduCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -31085,7 +31085,7 @@ impl DnsServerBaiduCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -31101,7 +31101,7 @@ impl Pickle for DnsServerBaiduCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -31116,7 +31116,7 @@ impl Pickle for DnsServerBaiduCloud {
         self.secret_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -31151,7 +31151,7 @@ impl Pickle for DnsServerBaiduCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -31199,7 +31199,7 @@ impl Pickle for DnsServerBaiduCloud {
             secret_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -31220,7 +31220,7 @@ impl Default for DnsServerBaiduCloud {
             secret_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -31251,7 +31251,7 @@ impl IntoValue for DnsServerBaiduCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -31292,7 +31292,7 @@ impl RegistryJsonPropertyPatch for DnsServerBaiduCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -31339,7 +31339,7 @@ impl DnsServerBluecatV2 {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -31354,7 +31354,7 @@ impl DnsServerBluecatV2 {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -31365,7 +31365,7 @@ impl DnsServerBluecatV2 {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -31384,7 +31384,7 @@ impl Pickle for DnsServerBluecatV2 {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -31402,7 +31402,7 @@ impl Pickle for DnsServerBluecatV2 {
         self.view_name.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -31453,7 +31453,7 @@ impl Pickle for DnsServerBluecatV2 {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -31505,7 +31505,7 @@ impl Pickle for DnsServerBluecatV2 {
             skip_deploy: field5,
             description: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -31530,7 +31530,7 @@ impl Default for DnsServerBluecatV2 {
             skip_deploy: false,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -31562,7 +31562,7 @@ impl IntoValue for DnsServerBluecatV2 {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -31613,7 +31613,7 @@ impl RegistryJsonPropertyPatch for DnsServerBluecatV2 {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -31712,7 +31712,7 @@ impl DnsServerBootstrap {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -32697,7 +32697,7 @@ impl DnsServerClouDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -32712,7 +32712,7 @@ impl DnsServerClouDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -32723,7 +32723,7 @@ impl DnsServerClouDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -32745,7 +32745,7 @@ impl Pickle for DnsServerClouDns {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -32765,7 +32765,7 @@ impl Pickle for DnsServerClouDns {
         self.password.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -32813,7 +32813,7 @@ impl Pickle for DnsServerClouDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -32862,7 +32862,7 @@ impl Pickle for DnsServerClouDns {
             password: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -32884,7 +32884,7 @@ impl Default for DnsServerClouDns {
             password: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -32913,7 +32913,7 @@ impl IntoValue for DnsServerClouDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -32957,7 +32957,7 @@ impl RegistryJsonPropertyPatch for DnsServerClouDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -32988,7 +32988,7 @@ impl DnsServerCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33003,7 +33003,7 @@ impl DnsServerCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -33014,7 +33014,7 @@ impl DnsServerCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -33030,7 +33030,7 @@ impl Pickle for DnsServerCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -33044,7 +33044,7 @@ impl Pickle for DnsServerCloud {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33074,7 +33074,7 @@ impl Pickle for DnsServerCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<Id> = if block.has(2) {
@@ -33121,7 +33121,7 @@ impl Pickle for DnsServerCloud {
             secret: field0,
             description: field1,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field2,
@@ -33141,7 +33141,7 @@ impl Default for DnsServerCloud {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -33168,7 +33168,7 @@ impl IntoValue for DnsServerCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -33206,7 +33206,7 @@ impl RegistryJsonPropertyPatch for DnsServerCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -33237,7 +33237,7 @@ impl DnsServerCloudflare {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33252,7 +33252,7 @@ impl DnsServerCloudflare {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -33263,7 +33263,7 @@ impl DnsServerCloudflare {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -33279,7 +33279,7 @@ impl Pickle for DnsServerCloudflare {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -33293,7 +33293,7 @@ impl Pickle for DnsServerCloudflare {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33323,7 +33323,7 @@ impl Pickle for DnsServerCloudflare {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<Id> = if block.has(2) {
@@ -33370,7 +33370,7 @@ impl Pickle for DnsServerCloudflare {
             secret: field0,
             description: field1,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field2,
@@ -33390,7 +33390,7 @@ impl Default for DnsServerCloudflare {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -33417,7 +33417,7 @@ impl IntoValue for DnsServerCloudflare {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -33455,7 +33455,7 @@ impl RegistryJsonPropertyPatch for DnsServerCloudflare {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -33490,7 +33490,7 @@ impl DnsServerConstellix {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33505,7 +33505,7 @@ impl DnsServerConstellix {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -33516,7 +33516,7 @@ impl DnsServerConstellix {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -33532,7 +33532,7 @@ impl Pickle for DnsServerConstellix {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -33547,7 +33547,7 @@ impl Pickle for DnsServerConstellix {
         self.secret_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33582,7 +33582,7 @@ impl Pickle for DnsServerConstellix {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -33630,7 +33630,7 @@ impl Pickle for DnsServerConstellix {
             secret_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -33651,7 +33651,7 @@ impl Default for DnsServerConstellix {
             secret_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -33679,7 +33679,7 @@ impl IntoValue for DnsServerConstellix {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -33720,7 +33720,7 @@ impl RegistryJsonPropertyPatch for DnsServerConstellix {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -33759,7 +33759,7 @@ impl DnsServerCpanel {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33774,7 +33774,7 @@ impl DnsServerCpanel {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -33785,7 +33785,7 @@ impl DnsServerCpanel {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -33801,7 +33801,7 @@ impl Pickle for DnsServerCpanel {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -33817,7 +33817,7 @@ impl Pickle for DnsServerCpanel {
         self.token.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -33857,7 +33857,7 @@ impl Pickle for DnsServerCpanel {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -33906,7 +33906,7 @@ impl Pickle for DnsServerCpanel {
             token: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -33928,7 +33928,7 @@ impl Default for DnsServerCpanel {
             token: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -33957,7 +33957,7 @@ impl IntoValue for DnsServerCpanel {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -34001,7 +34001,7 @@ impl RegistryJsonPropertyPatch for DnsServerCpanel {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -34036,7 +34036,7 @@ impl DnsServerDnsMadeEasy {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34051,7 +34051,7 @@ impl DnsServerDnsMadeEasy {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -34062,7 +34062,7 @@ impl DnsServerDnsMadeEasy {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -34078,7 +34078,7 @@ impl Pickle for DnsServerDnsMadeEasy {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -34093,7 +34093,7 @@ impl Pickle for DnsServerDnsMadeEasy {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34128,7 +34128,7 @@ impl Pickle for DnsServerDnsMadeEasy {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -34176,7 +34176,7 @@ impl Pickle for DnsServerDnsMadeEasy {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -34197,7 +34197,7 @@ impl Default for DnsServerDnsMadeEasy {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -34225,7 +34225,7 @@ impl IntoValue for DnsServerDnsMadeEasy {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -34266,7 +34266,7 @@ impl RegistryJsonPropertyPatch for DnsServerDnsMadeEasy {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -34301,7 +34301,7 @@ impl DnsServerDnsimple {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34316,7 +34316,7 @@ impl DnsServerDnsimple {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -34327,7 +34327,7 @@ impl DnsServerDnsimple {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -34343,7 +34343,7 @@ impl Pickle for DnsServerDnsimple {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -34358,7 +34358,7 @@ impl Pickle for DnsServerDnsimple {
         self.account_identifier.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34393,7 +34393,7 @@ impl Pickle for DnsServerDnsimple {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -34441,7 +34441,7 @@ impl Pickle for DnsServerDnsimple {
             account_identifier: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -34462,7 +34462,7 @@ impl Default for DnsServerDnsimple {
             account_identifier: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -34493,7 +34493,7 @@ impl IntoValue for DnsServerDnsimple {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -34534,7 +34534,7 @@ impl RegistryJsonPropertyPatch for DnsServerDnsimple {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -34569,7 +34569,7 @@ impl DnsServerDomeneshop {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34584,7 +34584,7 @@ impl DnsServerDomeneshop {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -34595,7 +34595,7 @@ impl DnsServerDomeneshop {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -34611,7 +34611,7 @@ impl Pickle for DnsServerDomeneshop {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -34626,7 +34626,7 @@ impl Pickle for DnsServerDomeneshop {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34661,7 +34661,7 @@ impl Pickle for DnsServerDomeneshop {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -34709,7 +34709,7 @@ impl Pickle for DnsServerDomeneshop {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -34730,7 +34730,7 @@ impl Default for DnsServerDomeneshop {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -34758,7 +34758,7 @@ impl IntoValue for DnsServerDomeneshop {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -34799,7 +34799,7 @@ impl RegistryJsonPropertyPatch for DnsServerDomeneshop {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -34834,7 +34834,7 @@ impl DnsServerEasyDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34849,7 +34849,7 @@ impl DnsServerEasyDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -34860,7 +34860,7 @@ impl DnsServerEasyDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -34876,7 +34876,7 @@ impl Pickle for DnsServerEasyDns {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -34891,7 +34891,7 @@ impl Pickle for DnsServerEasyDns {
         self.key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -34926,7 +34926,7 @@ impl Pickle for DnsServerEasyDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -34974,7 +34974,7 @@ impl Pickle for DnsServerEasyDns {
             key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -34995,7 +34995,7 @@ impl Default for DnsServerEasyDns {
             key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -35023,7 +35023,7 @@ impl IntoValue for DnsServerEasyDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -35064,7 +35064,7 @@ impl RegistryJsonPropertyPatch for DnsServerEasyDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -35110,7 +35110,7 @@ impl DnsServerEdgeDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35125,7 +35125,7 @@ impl DnsServerEdgeDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -35136,7 +35136,7 @@ impl DnsServerEdgeDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -35158,7 +35158,7 @@ impl Pickle for DnsServerEdgeDns {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -35178,7 +35178,7 @@ impl Pickle for DnsServerEdgeDns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35232,7 +35232,7 @@ impl Pickle for DnsServerEdgeDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -35283,7 +35283,7 @@ impl Pickle for DnsServerEdgeDns {
             account_switch_key: field4,
             description: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -35307,7 +35307,7 @@ impl Default for DnsServerEdgeDns {
             account_switch_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -35350,7 +35350,7 @@ impl IntoValue for DnsServerEdgeDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -35398,7 +35398,7 @@ impl RegistryJsonPropertyPatch for DnsServerEdgeDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -35433,7 +35433,7 @@ impl DnsServerExoscale {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35448,7 +35448,7 @@ impl DnsServerExoscale {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -35459,7 +35459,7 @@ impl DnsServerExoscale {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -35475,7 +35475,7 @@ impl Pickle for DnsServerExoscale {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -35490,7 +35490,7 @@ impl Pickle for DnsServerExoscale {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35525,7 +35525,7 @@ impl Pickle for DnsServerExoscale {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -35573,7 +35573,7 @@ impl Pickle for DnsServerExoscale {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -35594,7 +35594,7 @@ impl Default for DnsServerExoscale {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -35622,7 +35622,7 @@ impl IntoValue for DnsServerExoscale {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -35663,7 +35663,7 @@ impl RegistryJsonPropertyPatch for DnsServerExoscale {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -35698,7 +35698,7 @@ impl DnsServerGlesys {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35713,7 +35713,7 @@ impl DnsServerGlesys {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -35724,7 +35724,7 @@ impl DnsServerGlesys {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -35740,7 +35740,7 @@ impl Pickle for DnsServerGlesys {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -35755,7 +35755,7 @@ impl Pickle for DnsServerGlesys {
         self.api_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35790,7 +35790,7 @@ impl Pickle for DnsServerGlesys {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -35838,7 +35838,7 @@ impl Pickle for DnsServerGlesys {
             api_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -35859,7 +35859,7 @@ impl Default for DnsServerGlesys {
             api_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -35887,7 +35887,7 @@ impl IntoValue for DnsServerGlesys {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -35928,7 +35928,7 @@ impl RegistryJsonPropertyPatch for DnsServerGlesys {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -35963,7 +35963,7 @@ impl DnsServerGodaddy {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -35978,7 +35978,7 @@ impl DnsServerGodaddy {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -35989,7 +35989,7 @@ impl DnsServerGodaddy {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -36005,7 +36005,7 @@ impl Pickle for DnsServerGodaddy {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -36020,7 +36020,7 @@ impl Pickle for DnsServerGodaddy {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36055,7 +36055,7 @@ impl Pickle for DnsServerGodaddy {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -36103,7 +36103,7 @@ impl Pickle for DnsServerGodaddy {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -36124,7 +36124,7 @@ impl Default for DnsServerGodaddy {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -36152,7 +36152,7 @@ impl IntoValue for DnsServerGodaddy {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -36193,7 +36193,7 @@ impl RegistryJsonPropertyPatch for DnsServerGodaddy {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -36240,7 +36240,7 @@ impl DnsServerGoogleCloudDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36255,7 +36255,7 @@ impl DnsServerGoogleCloudDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -36266,7 +36266,7 @@ impl DnsServerGoogleCloudDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -36294,7 +36294,7 @@ impl Pickle for DnsServerGoogleCloudDns {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -36315,7 +36315,7 @@ impl Pickle for DnsServerGoogleCloudDns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36369,7 +36369,7 @@ impl Pickle for DnsServerGoogleCloudDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -36420,7 +36420,7 @@ impl Pickle for DnsServerGoogleCloudDns {
             impersonate_service_account: field4,
             description: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -36444,7 +36444,7 @@ impl Default for DnsServerGoogleCloudDns {
             impersonate_service_account: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -36487,7 +36487,7 @@ impl IntoValue for DnsServerGoogleCloudDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -36535,7 +36535,7 @@ impl RegistryJsonPropertyPatch for DnsServerGoogleCloudDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -36574,7 +36574,7 @@ impl DnsServerHuaweiCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36589,7 +36589,7 @@ impl DnsServerHuaweiCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -36600,7 +36600,7 @@ impl DnsServerHuaweiCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -36616,7 +36616,7 @@ impl Pickle for DnsServerHuaweiCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -36632,7 +36632,7 @@ impl Pickle for DnsServerHuaweiCloud {
         self.region.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36672,7 +36672,7 @@ impl Pickle for DnsServerHuaweiCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -36721,7 +36721,7 @@ impl Pickle for DnsServerHuaweiCloud {
             region: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -36743,7 +36743,7 @@ impl Default for DnsServerHuaweiCloud {
             region: "ap-southeast-1".to_string(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -36775,7 +36775,7 @@ impl IntoValue for DnsServerHuaweiCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -36819,7 +36819,7 @@ impl RegistryJsonPropertyPatch for DnsServerHuaweiCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -36855,7 +36855,7 @@ impl DnsServerHurricane {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36870,7 +36870,7 @@ impl DnsServerHurricane {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -36881,7 +36881,7 @@ impl DnsServerHurricane {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -36897,7 +36897,7 @@ impl Pickle for DnsServerHurricane {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -36911,7 +36911,7 @@ impl Pickle for DnsServerHurricane {
         self.credentials.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -36941,7 +36941,7 @@ impl Pickle for DnsServerHurricane {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<Id> = if block.has(2) {
@@ -36988,7 +36988,7 @@ impl Pickle for DnsServerHurricane {
             credentials: field0,
             description: field1,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field2,
@@ -37008,7 +37008,7 @@ impl Default for DnsServerHurricane {
             credentials: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -37038,7 +37038,7 @@ impl IntoValue for DnsServerHurricane {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -37076,7 +37076,7 @@ impl RegistryJsonPropertyPatch for DnsServerHurricane {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -37111,7 +37111,7 @@ impl DnsServerIbmCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37126,7 +37126,7 @@ impl DnsServerIbmCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -37137,7 +37137,7 @@ impl DnsServerIbmCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -37153,7 +37153,7 @@ impl Pickle for DnsServerIbmCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -37168,7 +37168,7 @@ impl Pickle for DnsServerIbmCloud {
         self.api_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37203,7 +37203,7 @@ impl Pickle for DnsServerIbmCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -37251,7 +37251,7 @@ impl Pickle for DnsServerIbmCloud {
             api_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -37272,7 +37272,7 @@ impl Default for DnsServerIbmCloud {
             api_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -37300,7 +37300,7 @@ impl IntoValue for DnsServerIbmCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -37341,7 +37341,7 @@ impl RegistryJsonPropertyPatch for DnsServerIbmCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -37398,7 +37398,7 @@ impl DnsServerInfoblox {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37413,7 +37413,7 @@ impl DnsServerInfoblox {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -37424,7 +37424,7 @@ impl DnsServerInfoblox {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -37449,7 +37449,7 @@ impl Pickle for DnsServerInfoblox {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -37474,7 +37474,7 @@ impl Pickle for DnsServerInfoblox {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37541,7 +37541,7 @@ impl Pickle for DnsServerInfoblox {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -37593,7 +37593,7 @@ impl Pickle for DnsServerInfoblox {
             dns_view: field5,
             description: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -37618,7 +37618,7 @@ impl Default for DnsServerInfoblox {
             dns_view: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -37653,7 +37653,7 @@ impl IntoValue for DnsServerInfoblox {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -37704,7 +37704,7 @@ impl RegistryJsonPropertyPatch for DnsServerInfoblox {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -37741,7 +37741,7 @@ impl DnsServerInwx {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37756,7 +37756,7 @@ impl DnsServerInwx {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -37767,7 +37767,7 @@ impl DnsServerInwx {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -37789,7 +37789,7 @@ impl Pickle for DnsServerInwx {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -37805,7 +37805,7 @@ impl Pickle for DnsServerInwx {
         self.shared_secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -37846,7 +37846,7 @@ impl Pickle for DnsServerInwx {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<Id> = if block.has(5) {
@@ -37896,7 +37896,7 @@ impl Pickle for DnsServerInwx {
             sandbox: field3,
             description: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field5,
@@ -37919,7 +37919,7 @@ impl Default for DnsServerInwx {
             sandbox: false,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -37952,7 +37952,7 @@ impl IntoValue for DnsServerInwx {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -37995,7 +37995,7 @@ impl RegistryJsonPropertyPatch for DnsServerInwx {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -38026,7 +38026,7 @@ impl DnsServerJoker {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38041,7 +38041,7 @@ impl DnsServerJoker {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -38052,7 +38052,7 @@ impl DnsServerJoker {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -38066,7 +38066,7 @@ impl Pickle for DnsServerJoker {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -38080,7 +38080,7 @@ impl Pickle for DnsServerJoker {
         self.auth.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38110,7 +38110,7 @@ impl Pickle for DnsServerJoker {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Option<Id> = if block.has(2) {
@@ -38157,7 +38157,7 @@ impl Pickle for DnsServerJoker {
             auth: field0,
             description: field1,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field2,
@@ -38177,7 +38177,7 @@ impl Default for DnsServerJoker {
             auth: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -38204,7 +38204,7 @@ impl IntoValue for DnsServerJoker {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -38242,7 +38242,7 @@ impl RegistryJsonPropertyPatch for DnsServerJoker {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -38289,7 +38289,7 @@ impl DnsServerLightsail {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38304,7 +38304,7 @@ impl DnsServerLightsail {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -38315,7 +38315,7 @@ impl DnsServerLightsail {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -38340,7 +38340,7 @@ impl Pickle for DnsServerLightsail {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -38362,7 +38362,7 @@ impl Pickle for DnsServerLightsail {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38420,7 +38420,7 @@ impl Pickle for DnsServerLightsail {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -38471,7 +38471,7 @@ impl Pickle for DnsServerLightsail {
             domain: field4,
             description: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -38495,7 +38495,7 @@ impl Default for DnsServerLightsail {
             domain: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -38532,7 +38532,7 @@ impl IntoValue for DnsServerLightsail {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -38580,7 +38580,7 @@ impl RegistryJsonPropertyPatch for DnsServerLightsail {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -38615,7 +38615,7 @@ impl DnsServerLuaDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38630,7 +38630,7 @@ impl DnsServerLuaDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -38641,7 +38641,7 @@ impl DnsServerLuaDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -38657,7 +38657,7 @@ impl Pickle for DnsServerLuaDns {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -38672,7 +38672,7 @@ impl Pickle for DnsServerLuaDns {
         self.token.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38707,7 +38707,7 @@ impl Pickle for DnsServerLuaDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -38755,7 +38755,7 @@ impl Pickle for DnsServerLuaDns {
             token: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -38776,7 +38776,7 @@ impl Default for DnsServerLuaDns {
             token: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -38804,7 +38804,7 @@ impl IntoValue for DnsServerLuaDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -38845,7 +38845,7 @@ impl RegistryJsonPropertyPatch for DnsServerLuaDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -38880,7 +38880,7 @@ impl DnsServerMythicBeasts {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38895,7 +38895,7 @@ impl DnsServerMythicBeasts {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -38906,7 +38906,7 @@ impl DnsServerMythicBeasts {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -38922,7 +38922,7 @@ impl Pickle for DnsServerMythicBeasts {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -38937,7 +38937,7 @@ impl Pickle for DnsServerMythicBeasts {
         self.password.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -38972,7 +38972,7 @@ impl Pickle for DnsServerMythicBeasts {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -39020,7 +39020,7 @@ impl Pickle for DnsServerMythicBeasts {
             password: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -39041,7 +39041,7 @@ impl Default for DnsServerMythicBeasts {
             password: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -39069,7 +39069,7 @@ impl IntoValue for DnsServerMythicBeasts {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -39110,7 +39110,7 @@ impl RegistryJsonPropertyPatch for DnsServerMythicBeasts {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -39145,7 +39145,7 @@ impl DnsServerNameDotCom {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39160,7 +39160,7 @@ impl DnsServerNameDotCom {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -39171,7 +39171,7 @@ impl DnsServerNameDotCom {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -39187,7 +39187,7 @@ impl Pickle for DnsServerNameDotCom {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -39202,7 +39202,7 @@ impl Pickle for DnsServerNameDotCom {
         self.token.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39237,7 +39237,7 @@ impl Pickle for DnsServerNameDotCom {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -39285,7 +39285,7 @@ impl Pickle for DnsServerNameDotCom {
             token: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -39306,7 +39306,7 @@ impl Default for DnsServerNameDotCom {
             token: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -39334,7 +39334,7 @@ impl IntoValue for DnsServerNameDotCom {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -39375,7 +39375,7 @@ impl RegistryJsonPropertyPatch for DnsServerNameDotCom {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -39419,7 +39419,7 @@ impl DnsServerNamecheap {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39434,7 +39434,7 @@ impl DnsServerNamecheap {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -39445,7 +39445,7 @@ impl DnsServerNamecheap {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -39464,7 +39464,7 @@ impl Pickle for DnsServerNamecheap {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -39483,7 +39483,7 @@ impl Pickle for DnsServerNamecheap {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39532,7 +39532,7 @@ impl Pickle for DnsServerNamecheap {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<Id> = if block.has(5) {
@@ -39582,7 +39582,7 @@ impl Pickle for DnsServerNamecheap {
             username: field3,
             description: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field5,
@@ -39605,7 +39605,7 @@ impl Default for DnsServerNamecheap {
             username: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -39635,7 +39635,7 @@ impl IntoValue for DnsServerNamecheap {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -39682,7 +39682,7 @@ impl RegistryJsonPropertyPatch for DnsServerNamecheap {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -39713,7 +39713,7 @@ impl DnsServerNetcup {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39728,7 +39728,7 @@ impl DnsServerNetcup {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -39739,7 +39739,7 @@ impl DnsServerNetcup {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -39755,7 +39755,7 @@ impl Pickle for DnsServerNetcup {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -39771,7 +39771,7 @@ impl Pickle for DnsServerNetcup {
         <SecretKey as Default>::default().pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -39806,7 +39806,7 @@ impl Pickle for DnsServerNetcup {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -39857,7 +39857,7 @@ impl Pickle for DnsServerNetcup {
         Some(Self {
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -39878,7 +39878,7 @@ impl Default for DnsServerNetcup {
             api_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -39905,7 +39905,7 @@ impl IntoValue for DnsServerNetcup {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -39952,7 +39952,7 @@ impl RegistryJsonPropertyPatch for DnsServerNetcup {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -39987,7 +39987,7 @@ impl DnsServerNifcloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40002,7 +40002,7 @@ impl DnsServerNifcloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -40013,7 +40013,7 @@ impl DnsServerNifcloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -40029,7 +40029,7 @@ impl Pickle for DnsServerNifcloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -40044,7 +40044,7 @@ impl Pickle for DnsServerNifcloud {
         self.secret_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40079,7 +40079,7 @@ impl Pickle for DnsServerNifcloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -40127,7 +40127,7 @@ impl Pickle for DnsServerNifcloud {
             secret_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -40148,7 +40148,7 @@ impl Default for DnsServerNifcloud {
             secret_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -40179,7 +40179,7 @@ impl IntoValue for DnsServerNifcloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -40220,7 +40220,7 @@ impl RegistryJsonPropertyPatch for DnsServerNifcloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -40273,7 +40273,7 @@ impl DnsServerOracleCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40288,7 +40288,7 @@ impl DnsServerOracleCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -40299,7 +40299,7 @@ impl DnsServerOracleCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -40321,7 +40321,7 @@ impl Pickle for DnsServerOracleCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -40341,7 +40341,7 @@ impl Pickle for DnsServerOracleCloud {
         self.compartment_ocid.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40401,7 +40401,7 @@ impl Pickle for DnsServerOracleCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<Id> = if block.has(8) {
@@ -40454,7 +40454,7 @@ impl Pickle for DnsServerOracleCloud {
             compartment_ocid: field6,
             description: field7,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field8,
@@ -40480,7 +40480,7 @@ impl Default for DnsServerOracleCloud {
             compartment_ocid: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -40528,7 +40528,7 @@ impl IntoValue for DnsServerOracleCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -40582,7 +40582,7 @@ impl RegistryJsonPropertyPatch for DnsServerOracleCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -40619,7 +40619,7 @@ impl DnsServerOvh {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40634,7 +40634,7 @@ impl DnsServerOvh {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -40645,7 +40645,7 @@ impl DnsServerOvh {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -40667,7 +40667,7 @@ impl Pickle for DnsServerOvh {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -40684,7 +40684,7 @@ impl Pickle for DnsServerOvh {
         self.ovh_endpoint.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40729,7 +40729,7 @@ impl Pickle for DnsServerOvh {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<Id> = if block.has(5) {
@@ -40779,7 +40779,7 @@ impl Pickle for DnsServerOvh {
             ovh_endpoint: field3,
             description: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field5,
@@ -40802,7 +40802,7 @@ impl Default for DnsServerOvh {
             ovh_endpoint: OvhEndpoint::OvhEu,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -40844,7 +40844,7 @@ impl IntoValue for DnsServerOvh {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -40887,7 +40887,7 @@ impl RegistryJsonPropertyPatch for DnsServerOvh {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -40922,7 +40922,7 @@ impl DnsServerPlesk {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -40937,7 +40937,7 @@ impl DnsServerPlesk {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -40948,7 +40948,7 @@ impl DnsServerPlesk {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -40964,7 +40964,7 @@ impl Pickle for DnsServerPlesk {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -40979,7 +40979,7 @@ impl Pickle for DnsServerPlesk {
         self.api_key.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41014,7 +41014,7 @@ impl Pickle for DnsServerPlesk {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -41062,7 +41062,7 @@ impl Pickle for DnsServerPlesk {
             api_key: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -41083,7 +41083,7 @@ impl Default for DnsServerPlesk {
             api_key: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -41111,7 +41111,7 @@ impl IntoValue for DnsServerPlesk {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -41152,7 +41152,7 @@ impl RegistryJsonPropertyPatch for DnsServerPlesk {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -41187,7 +41187,7 @@ impl DnsServerPorkbun {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41202,7 +41202,7 @@ impl DnsServerPorkbun {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -41213,7 +41213,7 @@ impl DnsServerPorkbun {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -41229,7 +41229,7 @@ impl Pickle for DnsServerPorkbun {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -41244,7 +41244,7 @@ impl Pickle for DnsServerPorkbun {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41279,7 +41279,7 @@ impl Pickle for DnsServerPorkbun {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -41327,7 +41327,7 @@ impl Pickle for DnsServerPorkbun {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -41348,7 +41348,7 @@ impl Default for DnsServerPorkbun {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -41376,7 +41376,7 @@ impl IntoValue for DnsServerPorkbun {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -41417,7 +41417,7 @@ impl RegistryJsonPropertyPatch for DnsServerPorkbun {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -41458,7 +41458,7 @@ impl DnsServerPowerDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41473,7 +41473,7 @@ impl DnsServerPowerDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -41484,7 +41484,7 @@ impl DnsServerPowerDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -41506,7 +41506,7 @@ impl Pickle for DnsServerPowerDns {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -41526,7 +41526,7 @@ impl Pickle for DnsServerPowerDns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41574,7 +41574,7 @@ impl Pickle for DnsServerPowerDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -41623,7 +41623,7 @@ impl Pickle for DnsServerPowerDns {
             server_id: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -41645,7 +41645,7 @@ impl Default for DnsServerPowerDns {
             server_id: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -41674,7 +41674,7 @@ impl IntoValue for DnsServerPowerDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -41718,7 +41718,7 @@ impl RegistryJsonPropertyPatch for DnsServerPowerDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -41764,7 +41764,7 @@ impl DnsServerRoute53 {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41779,7 +41779,7 @@ impl DnsServerRoute53 {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -41790,7 +41790,7 @@ impl DnsServerRoute53 {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -41815,7 +41815,7 @@ impl Pickle for DnsServerRoute53 {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -41835,7 +41835,7 @@ impl Pickle for DnsServerRoute53 {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -41890,7 +41890,7 @@ impl Pickle for DnsServerRoute53 {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -41942,7 +41942,7 @@ impl Pickle for DnsServerRoute53 {
             private_zone_only: field5,
             description: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -41967,7 +41967,7 @@ impl Default for DnsServerRoute53 {
             private_zone_only: false,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -42011,7 +42011,7 @@ impl IntoValue for DnsServerRoute53 {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -42060,7 +42060,7 @@ impl RegistryJsonPropertyPatch for DnsServerRoute53 {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -42095,7 +42095,7 @@ impl DnsServerSpaceship {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42110,7 +42110,7 @@ impl DnsServerSpaceship {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -42121,7 +42121,7 @@ impl DnsServerSpaceship {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -42137,7 +42137,7 @@ impl Pickle for DnsServerSpaceship {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -42152,7 +42152,7 @@ impl Pickle for DnsServerSpaceship {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42187,7 +42187,7 @@ impl Pickle for DnsServerSpaceship {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -42235,7 +42235,7 @@ impl Pickle for DnsServerSpaceship {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -42256,7 +42256,7 @@ impl Default for DnsServerSpaceship {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -42284,7 +42284,7 @@ impl IntoValue for DnsServerSpaceship {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -42325,7 +42325,7 @@ impl RegistryJsonPropertyPatch for DnsServerSpaceship {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -42367,7 +42367,7 @@ impl DnsServerTencentCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42382,7 +42382,7 @@ impl DnsServerTencentCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -42393,7 +42393,7 @@ impl DnsServerTencentCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -42415,7 +42415,7 @@ impl Pickle for DnsServerTencentCloud {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -42434,7 +42434,7 @@ impl Pickle for DnsServerTencentCloud {
         self.session_token.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42483,7 +42483,7 @@ impl Pickle for DnsServerTencentCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<Id> = if block.has(5) {
@@ -42533,7 +42533,7 @@ impl Pickle for DnsServerTencentCloud {
             session_token: field3,
             description: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field5,
@@ -42556,7 +42556,7 @@ impl Default for DnsServerTencentCloud {
             session_token: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -42592,7 +42592,7 @@ impl IntoValue for DnsServerTencentCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -42637,7 +42637,7 @@ impl RegistryJsonPropertyPatch for DnsServerTencentCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -42672,7 +42672,7 @@ impl DnsServerTransip {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42687,7 +42687,7 @@ impl DnsServerTransip {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -42698,7 +42698,7 @@ impl DnsServerTransip {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -42714,7 +42714,7 @@ impl Pickle for DnsServerTransip {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -42729,7 +42729,7 @@ impl Pickle for DnsServerTransip {
         self.private_key_pem.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42764,7 +42764,7 @@ impl Pickle for DnsServerTransip {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -42812,7 +42812,7 @@ impl Pickle for DnsServerTransip {
             private_key_pem: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -42833,7 +42833,7 @@ impl Default for DnsServerTransip {
             private_key_pem: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -42864,7 +42864,7 @@ impl IntoValue for DnsServerTransip {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -42905,7 +42905,7 @@ impl RegistryJsonPropertyPatch for DnsServerTransip {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -42951,7 +42951,7 @@ impl DnsServerTsig {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -42966,7 +42966,7 @@ impl DnsServerTsig {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -42977,7 +42977,7 @@ impl DnsServerTsig {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -42993,7 +42993,7 @@ impl Pickle for DnsServerTsig {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -43012,7 +43012,7 @@ impl Pickle for DnsServerTsig {
         self.tsig_algorithm.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43067,7 +43067,7 @@ impl Pickle for DnsServerTsig {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -43119,7 +43119,7 @@ impl Pickle for DnsServerTsig {
             tsig_algorithm: field5,
             description: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -43144,7 +43144,7 @@ impl Default for DnsServerTsig {
             tsig_algorithm: TsigAlgorithm::HmacSha512,
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -43179,7 +43179,7 @@ impl IntoValue for DnsServerTsig {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -43226,7 +43226,7 @@ impl RegistryJsonPropertyPatch for DnsServerTsig {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -43266,7 +43266,7 @@ impl DnsServerUltraDns {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43281,7 +43281,7 @@ impl DnsServerUltraDns {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -43292,7 +43292,7 @@ impl DnsServerUltraDns {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -43311,7 +43311,7 @@ impl Pickle for DnsServerUltraDns {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -43329,7 +43329,7 @@ impl Pickle for DnsServerUltraDns {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43373,7 +43373,7 @@ impl Pickle for DnsServerUltraDns {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -43422,7 +43422,7 @@ impl Pickle for DnsServerUltraDns {
             url: field2,
             description: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -43444,7 +43444,7 @@ impl Default for DnsServerUltraDns {
             url: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -43473,7 +43473,7 @@ impl IntoValue for DnsServerUltraDns {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -43517,7 +43517,7 @@ impl RegistryJsonPropertyPatch for DnsServerUltraDns {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -43553,7 +43553,7 @@ impl DnsServerVercel {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43568,7 +43568,7 @@ impl DnsServerVercel {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -43579,7 +43579,7 @@ impl DnsServerVercel {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -43598,7 +43598,7 @@ impl Pickle for DnsServerVercel {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -43615,7 +43615,7 @@ impl Pickle for DnsServerVercel {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43654,7 +43654,7 @@ impl Pickle for DnsServerVercel {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -43702,7 +43702,7 @@ impl Pickle for DnsServerVercel {
             team_id: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -43723,7 +43723,7 @@ impl Default for DnsServerVercel {
             team_id: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -43751,7 +43751,7 @@ impl IntoValue for DnsServerVercel {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -43792,7 +43792,7 @@ impl RegistryJsonPropertyPatch for DnsServerVercel {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -43842,7 +43842,7 @@ impl DnsServerVolcengine {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43857,7 +43857,7 @@ impl DnsServerVolcengine {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -43868,7 +43868,7 @@ impl DnsServerVolcengine {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -43893,7 +43893,7 @@ impl Pickle for DnsServerVolcengine {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -43917,7 +43917,7 @@ impl Pickle for DnsServerVolcengine {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -43979,7 +43979,7 @@ impl Pickle for DnsServerVolcengine {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -44030,7 +44030,7 @@ impl Pickle for DnsServerVolcengine {
             scheme: field4,
             description: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -44054,7 +44054,7 @@ impl Default for DnsServerVolcengine {
             scheme: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -44088,7 +44088,7 @@ impl IntoValue for DnsServerVolcengine {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -44138,7 +44138,7 @@ impl RegistryJsonPropertyPatch for DnsServerVolcengine {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -44173,7 +44173,7 @@ impl DnsServerWebSupport {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44188,7 +44188,7 @@ impl DnsServerWebSupport {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -44199,7 +44199,7 @@ impl DnsServerWebSupport {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -44215,7 +44215,7 @@ impl Pickle for DnsServerWebSupport {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -44230,7 +44230,7 @@ impl Pickle for DnsServerWebSupport {
         self.secret.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44265,7 +44265,7 @@ impl Pickle for DnsServerWebSupport {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -44313,7 +44313,7 @@ impl Pickle for DnsServerWebSupport {
             secret: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -44334,7 +44334,7 @@ impl Default for DnsServerWebSupport {
             secret: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -44362,7 +44362,7 @@ impl IntoValue for DnsServerWebSupport {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -44403,7 +44403,7 @@ impl RegistryJsonPropertyPatch for DnsServerWebSupport {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -44438,7 +44438,7 @@ impl DnsServerYandexCloud {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44453,7 +44453,7 @@ impl DnsServerYandexCloud {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -44464,7 +44464,7 @@ impl DnsServerYandexCloud {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -44480,7 +44480,7 @@ impl Pickle for DnsServerYandexCloud {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -44495,7 +44495,7 @@ impl Pickle for DnsServerYandexCloud {
         self.folder_id.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44530,7 +44530,7 @@ impl Pickle for DnsServerYandexCloud {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -44578,7 +44578,7 @@ impl Pickle for DnsServerYandexCloud {
             folder_id: field1,
             description: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -44599,7 +44599,7 @@ impl Default for DnsServerYandexCloud {
             folder_id: Default::default(),
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -44627,7 +44627,7 @@ impl IntoValue for DnsServerYandexCloud {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -44668,7 +44668,7 @@ impl RegistryJsonPropertyPatch for DnsServerYandexCloud {
                 .description
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -44722,7 +44722,7 @@ impl ObjectImpl for Domain {
         let value = &self.dns_management;
         value.validate(errors);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44774,7 +44774,7 @@ impl ObjectImpl for Domain {
         self.certificate_management.index(i);
         self.dns_management.index(i);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -44801,7 +44801,7 @@ impl Pickle for Domain {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -44822,7 +44822,7 @@ impl Pickle for Domain {
             bitmap |= 1 << 7;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.allow_scim_provisioning {
@@ -44843,7 +44843,7 @@ impl Pickle for Domain {
         self.dkim_management.pickle(out);
         self.dns_management.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -44917,7 +44917,7 @@ impl Pickle for Domain {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Id> = if block.has(9) {
@@ -44931,7 +44931,7 @@ impl Pickle for Domain {
         };
         // SPDX-SnippetEnd
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field10: Option<Id> = if block.has(10) {
@@ -44969,7 +44969,7 @@ impl Pickle for Domain {
             Some("mailto:postmaster".to_string())
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field15: bool = if block.has(15) { block.flag(8) } else { false };
@@ -45001,7 +45001,7 @@ impl Pickle for Domain {
             dkim_management: field7,
             dns_management: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field9,
@@ -45013,7 +45013,7 @@ impl Pickle for Domain {
             allow_relaying: field13,
             report_address_uri: field14,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             allow_scim_provisioning: field15,
@@ -45036,7 +45036,7 @@ impl Default for Domain {
             dkim_management: DkimManagement::Automatic(Default::default()),
             dns_management: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -45049,7 +45049,7 @@ impl Default for Domain {
             report_address_uri: Some("mailto:postmaster".to_string()),
             public_hostname: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             allow_scim_provisioning: false,
@@ -45089,7 +45089,7 @@ impl IntoValue for Domain {
             self.dns_management.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -45123,7 +45123,7 @@ impl IntoValue for Domain {
             self.public_hostname.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -45153,7 +45153,7 @@ impl RegistryJsonPropertyPatch for Domain {
             Some(Property::CreatedAt) => pointer.assert_server_set(),
             Some(Property::Description) => self.description.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(property @ Property::Logo) => Ok(MaybeUnpatched::Unpatched { property, value }),
@@ -45165,7 +45165,7 @@ impl RegistryJsonPropertyPatch for Domain {
             Some(Property::DnsManagement) => self.dns_management.patch(pointer, value),
             Some(Property::DnsZoneFile) => pointer.assert_server_set(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -45187,7 +45187,7 @@ impl RegistryJsonPropertyPatch for Domain {
                 value,
             ),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::AllowScimProvisioning) => {
@@ -45407,7 +45407,7 @@ impl ElasticSearchStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -46844,7 +46844,7 @@ impl RegistryJsonPropertyPatch for EncryptionSettings {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for Enterprise {
@@ -47102,7 +47102,7 @@ impl Pickle for Exchange {
         let field2: u64 = if block.has(2) {
             Pickle::unpickle(stream)?
         } else {
-            52428800
+            67108864
         };
         let field3: u64 = if block.has(3) {
             Pickle::unpickle(stream)?
@@ -47136,7 +47136,7 @@ impl Default for Exchange {
         Self {
             enable: false,
             ews_version: EwsVersion::Exchange2016,
-            max_request_size: 52428800,
+            max_request_size: 67108864,
             max_devices: 16u64,
             max_heartbeat: Duration::from_millis(3540000),
             max_object_size: 262144,
@@ -48816,7 +48816,7 @@ impl FoundationDbStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -49035,7 +49035,7 @@ impl FoundationDbTls {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -49150,7 +49150,7 @@ impl FoundationDbTlsManual {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -49445,7 +49445,7 @@ impl GroupAccount {
             errors.push(ValidationError::invalid(Property::CreatedAt, value));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -49463,7 +49463,7 @@ impl GroupAccount {
             value.validate(errors);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -49489,7 +49489,7 @@ impl GroupAccount {
             i.text(Property::Text, value);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -49503,7 +49503,7 @@ impl GroupAccount {
             item.index(i);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -49520,7 +49520,7 @@ impl Pickle for GroupAccount {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -49531,7 +49531,7 @@ impl Pickle for GroupAccount {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.external_id.is_some() {
@@ -49546,7 +49546,7 @@ impl Pickle for GroupAccount {
         }
         self.created_at.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -49562,7 +49562,7 @@ impl Pickle for GroupAccount {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -49599,7 +49599,7 @@ impl Pickle for GroupAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -49647,7 +49647,7 @@ impl Pickle for GroupAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field11: Option<String> = if block.has(11) {
@@ -49667,7 +49667,7 @@ impl Pickle for GroupAccount {
             description: field2,
             created_at: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -49679,7 +49679,7 @@ impl Pickle for GroupAccount {
             locale: field9,
             time_zone: field10,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: field11,
@@ -49696,7 +49696,7 @@ impl Default for GroupAccount {
             description: Default::default(),
             created_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -49708,7 +49708,7 @@ impl Default for GroupAccount {
             locale: Locale::EnUS,
             time_zone: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: Default::default(),
@@ -49732,7 +49732,7 @@ impl IntoValue for GroupAccount {
         );
         map.insert_unchecked(Property::CreatedAt, self.created_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -49750,7 +49750,7 @@ impl IntoValue for GroupAccount {
         map.insert_unchecked(Property::Locale, self.locale.into_value_with(opts));
         map.insert_unchecked(Property::TimeZone, self.time_zone.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(Property::ExternalId, self.external_id.into_value_with(opts));
@@ -49775,7 +49775,7 @@ impl RegistryJsonPropertyPatch for GroupAccount {
             Some(Property::Description) => self.description.patch(pointer, value),
             Some(Property::CreatedAt) => pointer.assert_server_set(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -49790,7 +49790,7 @@ impl RegistryJsonPropertyPatch for GroupAccount {
             Some(Property::Locale) => self.locale.patch(pointer, value),
             Some(Property::TimeZone) => self.time_zone.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ExternalId) => self.external_id.patch(pointer, value),
@@ -50085,7 +50085,7 @@ impl HttpAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -50206,7 +50206,7 @@ impl HttpAuthBasic {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -50297,7 +50297,7 @@ impl HttpAuthBearer {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -50730,7 +50730,7 @@ impl ObjectImpl for HttpLookup {
         i.unique_global(Property::Namespace, &self.namespace);
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -51157,7 +51157,7 @@ impl HurricaneCredential {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -51566,7 +51566,7 @@ impl ObjectImpl for InMemoryStore {
         match self {
             InMemoryStore::Default => true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             InMemoryStore::Sharded(inner) => inner.validate(errors),
@@ -51581,7 +51581,7 @@ impl ObjectImpl for InMemoryStore {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -51610,7 +51610,7 @@ impl Pickle for InMemoryStore {
                 0u16.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             InMemoryStore::Sharded(inner) => {
@@ -51644,7 +51644,7 @@ impl Pickle for InMemoryStore {
         match u16::unpickle(stream)? {
             0 => Some(InMemoryStore::Default),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             1 => Pickle::unpickle(stream).map(InMemoryStore::Sharded),
@@ -51671,7 +51671,7 @@ impl IntoValue for InMemoryStore {
                 JmapValue::Object(obj)
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             InMemoryStore::Sharded(obj) => {
@@ -51724,7 +51724,7 @@ impl RegistryJsonPatch for InMemoryStore {
             match object_type(&pointer, &value)? {
                 InMemoryStoreType::Default => *self = InMemoryStore::Default,
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 InMemoryStoreType::Sharded => *self = InMemoryStore::Sharded(Default::default()),
@@ -51742,7 +51742,7 @@ impl RegistryJsonPatch for InMemoryStore {
         match self {
             InMemoryStore::Default => pointer.assert_eof(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             InMemoryStore::Sharded(inner) => inner.patch(pointer, value),
@@ -51760,7 +51760,7 @@ impl InMemoryStore {
         match self {
             InMemoryStore::Default => InMemoryStoreType::Default,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             InMemoryStore::Sharded(_) => InMemoryStoreType::Sharded,
@@ -51774,7 +51774,7 @@ impl InMemoryStore {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl InMemoryStoreBase {
@@ -51928,7 +51928,7 @@ impl InMemorySwap {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -52080,7 +52080,7 @@ impl InMemorySwapStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -52532,7 +52532,7 @@ impl ObjectImpl for Jmap {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -53060,7 +53060,7 @@ impl JokerAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -53166,7 +53166,7 @@ impl JokerAuthApiKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -53247,7 +53247,7 @@ impl JokerAuthUsernamePassword {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -53499,7 +53499,7 @@ impl KeepStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -54199,7 +54199,7 @@ impl LdapDirectory {
             errors.push(ValidationError::required(Property::Url));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.url_failover;
@@ -54290,7 +54290,7 @@ impl LdapDirectory {
             ));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -54305,7 +54305,7 @@ impl LdapDirectory {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -54316,7 +54316,7 @@ impl LdapDirectory {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -54348,7 +54348,7 @@ impl Pickle for LdapDirectory {
             bitmap |= 1 << 4;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -54359,7 +54359,7 @@ impl Pickle for LdapDirectory {
         self.description.pickle(out);
         self.url.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.url_failover.pickle(out);
@@ -54393,7 +54393,7 @@ impl Pickle for LdapDirectory {
         self.pool_timeout_recycle.pickle(out);
         self.pool_timeout_wait.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -54417,7 +54417,7 @@ impl Pickle for LdapDirectory {
             "ldap://localhost:389".to_string()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field2: Map<String> = if block.has(2) {
@@ -54538,7 +54538,7 @@ impl Pickle for LdapDirectory {
             Duration::from_millis(30000)
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field25: Option<Id> = if block.has(25) {
@@ -54561,7 +54561,7 @@ impl Pickle for LdapDirectory {
             description: field0,
             url: field1,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             url_failover: field2,
@@ -54589,7 +54589,7 @@ impl Pickle for LdapDirectory {
             pool_timeout_recycle: field23,
             pool_timeout_wait: field24,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field25,
@@ -54605,7 +54605,7 @@ impl Default for LdapDirectory {
             description: Default::default(),
             url: "ldap://localhost:389".to_string(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             url_failover: Default::default(),
@@ -54634,7 +54634,7 @@ impl Default for LdapDirectory {
             pool_timeout_recycle: Duration::from_millis(30000),
             pool_timeout_wait: Duration::from_millis(30000),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -54656,7 +54656,7 @@ impl IntoValue for LdapDirectory {
         );
         map.insert_unchecked(Property::Url, self.url.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -54730,7 +54730,7 @@ impl IntoValue for LdapDirectory {
             self.pool_timeout_wait.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -54756,7 +54756,7 @@ impl RegistryJsonPropertyPatch for LdapDirectory {
                 .url
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::UrlFailover) => self
@@ -54813,7 +54813,7 @@ impl RegistryJsonPropertyPatch for LdapDirectory {
             Some(Property::PoolTimeoutRecycle) => self.pool_timeout_recycle.patch(pointer, value),
             Some(Property::PoolTimeoutWait) => self.pool_timeout_wait.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -55034,7 +55034,7 @@ impl LookupStore {
             LookupStore::MySql(inner) => inner.validate(errors),
             LookupStore::Sqlite(inner) => inner.validate(errors),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             LookupStore::Sharded(inner) => inner.validate(errors),
@@ -55047,7 +55047,7 @@ impl LookupStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -55087,7 +55087,7 @@ impl Pickle for LookupStore {
                 inner.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             LookupStore::Sharded(inner) => {
@@ -55120,7 +55120,7 @@ impl Pickle for LookupStore {
             1 => Pickle::unpickle(stream).map(LookupStore::MySql),
             2 => Pickle::unpickle(stream).map(LookupStore::Sqlite),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             3 => Pickle::unpickle(stream).map(LookupStore::Sharded),
@@ -55163,7 +55163,7 @@ impl IntoValue for LookupStore {
                 obj
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             LookupStore::Sharded(obj) => {
@@ -55218,7 +55218,7 @@ impl RegistryJsonPatch for LookupStore {
                 LookupStoreType::MySql => *self = LookupStore::MySql(Default::default()),
                 LookupStoreType::Sqlite => *self = LookupStore::Sqlite(Default::default()),
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 LookupStoreType::Sharded => *self = LookupStore::Sharded(Default::default()),
@@ -55238,7 +55238,7 @@ impl RegistryJsonPatch for LookupStore {
             LookupStore::MySql(inner) => inner.patch(pointer, value),
             LookupStore::Sqlite(inner) => inner.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             LookupStore::Sharded(inner) => inner.patch(pointer, value),
@@ -55258,7 +55258,7 @@ impl LookupStore {
             LookupStore::MySql(_) => LookupStoreType::MySql,
             LookupStore::Sqlite(_) => LookupStoreType::Sqlite,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             LookupStore::Sharded(_) => LookupStoreType::Sharded,
@@ -56964,7 +56964,7 @@ impl ObjectImpl for MailingList {
             value.validate(errors);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -56997,7 +56997,7 @@ impl ObjectImpl for MailingList {
             item.index(i);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -57019,7 +57019,7 @@ impl Pickle for MailingList {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -57034,7 +57034,7 @@ impl Pickle for MailingList {
         }
         self.aliases.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -57075,7 +57075,7 @@ impl Pickle for MailingList {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -57100,7 +57100,7 @@ impl Pickle for MailingList {
             description: field2,
             aliases: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -57118,7 +57118,7 @@ impl Default for MailingList {
             description: Default::default(),
             aliases: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -57143,7 +57143,7 @@ impl IntoValue for MailingList {
         );
         map.insert_unchecked(Property::Aliases, self.aliases.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -57172,7 +57172,7 @@ impl RegistryJsonPropertyPatch for MailingList {
             Some(Property::Description) => self.description.patch(pointer, value),
             Some(Property::Aliases) => self.aliases.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -57192,7 +57192,7 @@ impl RegistryJsonPropertyPatch for MailingList {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ManagedBrand {
@@ -57890,7 +57890,7 @@ impl MeilisearchStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -58276,7 +58276,7 @@ impl RegistryJsonPropertyPatch for MemoryLookupKeyValue {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for MessagingGateway {
@@ -59837,7 +59837,7 @@ impl RegistryJsonPropertyPatch for Metadata {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for Metric {
@@ -60154,7 +60154,7 @@ impl ObjectImpl for Metrics {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60327,7 +60327,7 @@ impl MetricsOtel {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60455,7 +60455,7 @@ impl MetricsOtelGrpc {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60610,7 +60610,7 @@ impl MetricsOtelHttp {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60746,7 +60746,7 @@ impl MetricsPrometheus {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60853,7 +60853,7 @@ impl MetricsPrometheusProperties {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -60949,7 +60949,7 @@ impl RegistryJsonPropertyPatch for MetricsPrometheusProperties {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for MetricsStore {
@@ -62724,7 +62724,7 @@ impl ObjectImpl for MtaHook {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -64125,7 +64125,7 @@ impl MtaRelayAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -64266,7 +64266,7 @@ impl MtaRelayAuthBasic {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -64377,7 +64377,7 @@ impl MtaRelayAuthClient {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -64547,7 +64547,7 @@ impl MtaRelayAuthToken {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -64666,7 +64666,7 @@ impl ObjectImpl for MtaRoute {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -65061,7 +65061,7 @@ impl MtaRouteRelay {
         i.unique(Property::Name, &self.name);
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -67274,7 +67274,7 @@ impl RegistryJsonPropertyPatch for MtaVirtualQueue {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl MySqlSettings {
@@ -67473,7 +67473,7 @@ impl MySqlStore {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.read_replicas;
@@ -67508,7 +67508,7 @@ impl MySqlStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -67562,7 +67562,7 @@ impl Pickle for MySqlStore {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.read_replicas.pickle(out);
@@ -67624,7 +67624,7 @@ impl Pickle for MySqlStore {
             Some(5u64)
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: List<MySqlSettings> = if block.has(6) {
@@ -67681,7 +67681,7 @@ impl Pickle for MySqlStore {
             pool_max_connections: field4,
             pool_min_connections: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             read_replicas: field6,
@@ -67707,7 +67707,7 @@ impl Default for MySqlStore {
             pool_max_connections: Default::default(),
             pool_min_connections: Some(5u64),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             read_replicas: Default::default(),
@@ -67754,7 +67754,7 @@ impl IntoValue for MySqlStore {
             self.pool_min_connections.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -67789,7 +67789,7 @@ impl RegistryJsonPropertyPatch for MySqlStore {
             Some(Property::PoolMaxConnections) => self.pool_max_connections.patch(pointer, value),
             Some(Property::PoolMinConnections) => self.pool_min_connections.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ReadReplicas) => self.read_replicas.patch(pointer, value),
@@ -67854,7 +67854,7 @@ impl NatsCoordinator {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -68178,7 +68178,7 @@ impl ObjectImpl for NetworkListener {
         i.unique(Property::Name, &self.name);
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -68582,7 +68582,7 @@ impl ObjectImpl for OAuthClient {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -68620,7 +68620,7 @@ impl ObjectImpl for OAuthClient {
             i.text(Property::Text, value);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -68645,7 +68645,7 @@ impl Pickle for OAuthClient {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -68669,7 +68669,7 @@ impl Pickle for OAuthClient {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -68734,7 +68734,7 @@ impl Pickle for OAuthClient {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -68788,7 +68788,7 @@ impl Pickle for OAuthClient {
             created_at: field4,
             expires_at: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -68812,7 +68812,7 @@ impl Default for OAuthClient {
             created_at: Default::default(),
             expires_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -68855,7 +68855,7 @@ impl IntoValue for OAuthClient {
         map.insert_unchecked(Property::CreatedAt, self.created_at.into_value_with(opts));
         map.insert_unchecked(Property::ExpiresAt, self.expires_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -68896,7 +68896,7 @@ impl RegistryJsonPropertyPatch for OAuthClient {
             Some(Property::CreatedAt) => pointer.assert_server_set(),
             Some(Property::ExpiresAt) => self.expires_at.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -69183,7 +69183,7 @@ impl OidcDirectory {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -69211,7 +69211,7 @@ impl OidcDirectory {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -69222,7 +69222,7 @@ impl OidcDirectory {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -69253,7 +69253,7 @@ impl Pickle for OidcDirectory {
             bitmap |= 1 << 3;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -69286,7 +69286,7 @@ impl Pickle for OidcDirectory {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -69350,7 +69350,7 @@ impl Pickle for OidcDirectory {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field7: Option<Id> = if block.has(7) {
@@ -69410,7 +69410,7 @@ impl Pickle for OidcDirectory {
             claim_name: field5,
             claim_groups: field6,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field7,
@@ -69439,7 +69439,7 @@ impl Default for OidcDirectory {
             claim_name: Default::default(),
             claim_groups: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -69487,7 +69487,7 @@ impl IntoValue for OidcDirectory {
             self.claim_groups.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -69560,7 +69560,7 @@ impl RegistryJsonPropertyPatch for OidcDirectory {
                 .claim_groups
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -69589,7 +69589,7 @@ impl RegistryJsonPropertyPatch for OidcDirectory {
             Some(Property::AllowIdTokenClaims) => self.allow_id_token_claims.patch(pointer, value),
             Some(Property::LenientIssuerMatch) => self.lenient_issuer_match.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(property @ Property::TrustedProvider) => {
@@ -69652,7 +69652,7 @@ impl ObjectImpl for OidcProvider {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -73803,7 +73803,7 @@ impl RegistryJsonPropertyPatch for PollVote {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl PostgreSqlSettings {
@@ -74006,7 +74006,7 @@ impl PostgreSqlStore {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.read_replicas;
@@ -74046,7 +74046,7 @@ impl PostgreSqlStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -74095,7 +74095,7 @@ impl Pickle for PostgreSqlStore {
         }
         self.pool_recycling_method.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.read_replicas.pickle(out);
@@ -74150,7 +74150,7 @@ impl Pickle for PostgreSqlStore {
             PostgreSqlRecyclingMethod::Fast
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: List<PostgreSqlSettings> = if block.has(5) {
@@ -74224,7 +74224,7 @@ impl Pickle for PostgreSqlStore {
             pool_max_connections: field3,
             pool_recycling_method: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             read_replicas: field5,
@@ -74252,7 +74252,7 @@ impl Default for PostgreSqlStore {
             pool_max_connections: Default::default(),
             pool_recycling_method: PostgreSqlRecyclingMethod::Fast,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             read_replicas: Default::default(),
@@ -74300,7 +74300,7 @@ impl IntoValue for PostgreSqlStore {
             self.pool_recycling_method.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -74336,7 +74336,7 @@ impl RegistryJsonPropertyPatch for PostgreSqlStore {
             Some(Property::PoolMaxConnections) => self.pool_max_connections.patch(pointer, value),
             Some(Property::PoolRecyclingMethod) => self.pool_recycling_method.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ReadReplicas) => self.read_replicas.patch(pointer, value),
@@ -75000,7 +75000,7 @@ impl PublicStringOptional {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -75211,7 +75211,7 @@ impl PublicText {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -75335,7 +75335,7 @@ impl PublicTextOptional {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -76173,7 +76173,7 @@ impl RedisClusterStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -76511,7 +76511,7 @@ impl RedisSentinelStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -77278,7 +77278,7 @@ impl ResourceAccount {
             errors.push(ValidationError::invalid(Property::CreatedAt, value));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -77296,7 +77296,7 @@ impl ResourceAccount {
             value.validate(errors);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -77333,7 +77333,7 @@ impl ResourceAccount {
             i.search(Property::DelegateIds, value);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -77347,7 +77347,7 @@ impl ResourceAccount {
             item.index(i);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -77370,7 +77370,7 @@ impl Pickle for ResourceAccount {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -77381,7 +77381,7 @@ impl Pickle for ResourceAccount {
             bitmap |= 1 << 4;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.external_id.is_some() {
@@ -77405,7 +77405,7 @@ impl Pickle for ResourceAccount {
         self.delegate_ids.pickle(out);
         self.created_at.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -77421,7 +77421,7 @@ impl Pickle for ResourceAccount {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -77491,7 +77491,7 @@ impl Pickle for ResourceAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Id> = if block.has(9) {
@@ -77539,7 +77539,7 @@ impl Pickle for ResourceAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field16: Option<String> = if block.has(16) {
@@ -77564,7 +77564,7 @@ impl Pickle for ResourceAccount {
             delegate_ids: field7,
             created_at: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field9,
@@ -77576,7 +77576,7 @@ impl Pickle for ResourceAccount {
             locale: field14,
             time_zone: field15,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: field16,
@@ -77598,7 +77598,7 @@ impl Default for ResourceAccount {
             delegate_ids: Default::default(),
             created_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -77610,7 +77610,7 @@ impl Default for ResourceAccount {
             locale: Locale::EnUS,
             time_zone: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: Default::default(),
@@ -77642,7 +77642,7 @@ impl IntoValue for ResourceAccount {
         );
         map.insert_unchecked(Property::CreatedAt, self.created_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -77660,7 +77660,7 @@ impl IntoValue for ResourceAccount {
         map.insert_unchecked(Property::Locale, self.locale.into_value_with(opts));
         map.insert_unchecked(Property::TimeZone, self.time_zone.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(Property::ExternalId, self.external_id.into_value_with(opts));
@@ -77690,7 +77690,7 @@ impl RegistryJsonPropertyPatch for ResourceAccount {
             Some(Property::DelegateIds) => self.delegate_ids.patch(pointer, value),
             Some(Property::CreatedAt) => pointer.assert_server_set(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -77705,7 +77705,7 @@ impl RegistryJsonPropertyPatch for ResourceAccount {
             Some(Property::Locale) => self.locale.patch(pointer, value),
             Some(Property::TimeZone) => self.time_zone.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ExternalId) => self.external_id.patch(pointer, value),
@@ -77916,7 +77916,7 @@ impl ObjectImpl for Role {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -77937,7 +77937,7 @@ impl ObjectImpl for Role {
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         i.text(Property::Description, &self.description);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -77957,7 +77957,7 @@ impl Pickle for Role {
         #[cfg_attr(not(feature = "enterprise"), allow(unused_mut))]
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -77967,7 +77967,7 @@ impl Pickle for Role {
         let block = crate::pickle::begin_block(out, 5, 1, bitmap);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -77991,7 +77991,7 @@ impl Pickle for Role {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field1: Option<Id> = if block.has(1) {
@@ -78023,7 +78023,7 @@ impl Pickle for Role {
         Some(Self {
             description: field0,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field1,
@@ -78040,7 +78040,7 @@ impl Default for Role {
         Self {
             description: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -78064,7 +78064,7 @@ impl IntoValue for Role {
             self.description.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -78094,7 +78094,7 @@ impl RegistryJsonPropertyPatch for Role {
         match pointer.next_property() {
             Some(Property::Description) => self.description.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -78243,7 +78243,7 @@ impl S3Store {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -79383,7 +79383,7 @@ impl Pickle for Search {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.index_telemetry {
@@ -79476,7 +79476,7 @@ impl Pickle for Search {
             ])
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: bool = if block.has(9) { block.flag(3) } else { true };
@@ -79539,7 +79539,7 @@ impl Pickle for Search {
             index_email: field7,
             index_email_fields: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             index_telemetry: field9,
@@ -79596,7 +79596,7 @@ impl Default for Search {
                 SearchEmailField::Attachment,
             ]),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             index_telemetry: true,
@@ -79656,7 +79656,7 @@ impl IntoValue for Search {
             self.index_email_fields.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -79722,7 +79722,7 @@ impl RegistryJsonPropertyPatch for Search {
             Some(Property::IndexEmail) => self.index_email.patch(pointer, value),
             Some(Property::IndexEmailFields) => self.index_email_fields.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::IndexTelemetry) => self.index_telemetry.patch(pointer, value),
@@ -79775,7 +79775,7 @@ impl ObjectImpl for SearchStore {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -80130,7 +80130,7 @@ impl SecretKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -80393,7 +80393,7 @@ impl SecretKeyOptional {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -80608,7 +80608,7 @@ impl SecretText {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -80732,7 +80732,7 @@ impl SecretTextOptional {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn external_source(&self) -> Option<&'static str> {
@@ -81761,7 +81761,7 @@ impl RegistryJsonPropertyPatch for Service {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ShardedBlobStore {
@@ -83334,7 +83334,7 @@ impl RegistryJsonPropertyPatch for SmimeTrustAnchor {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for SpamAi {
@@ -85096,7 +85096,7 @@ impl SpamClassify {
             value.validate(errors);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.ai_gate {
@@ -85136,7 +85136,7 @@ impl Default for SpamClassify {
             tags: Default::default(),
             result: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             ai_gate: Default::default(),
@@ -85174,7 +85174,7 @@ impl IntoValue for SpamClassify {
         map.insert_unchecked(Property::Tags, self.tags.into_value_with(opts));
         map.insert_unchecked(Property::Result, self.result.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(Property::AiGate, self.ai_gate.into_value_with(opts));
@@ -85210,7 +85210,7 @@ impl RegistryJsonPropertyPatch for SpamClassify {
             Some(Property::Tags) => pointer.assert_server_set(),
             Some(Property::Result) => pointer.assert_server_set(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::AiGate) => pointer.assert_server_set(),
@@ -89493,7 +89493,7 @@ impl SqlAuthStore {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -89664,7 +89664,7 @@ impl SqlDirectory {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -89679,7 +89679,7 @@ impl SqlDirectory {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -89690,7 +89690,7 @@ impl SqlDirectory {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -89716,7 +89716,7 @@ impl Pickle for SqlDirectory {
             bitmap |= 1 << 3;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -89743,7 +89743,7 @@ impl Pickle for SqlDirectory {
             value.pickle(out);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -89824,7 +89824,7 @@ impl Pickle for SqlDirectory {
             Some("SELECT address FROM emails WHERE name = $1".to_string())
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field10: Option<Id> = if block.has(10) {
@@ -89850,7 +89850,7 @@ impl Pickle for SqlDirectory {
             query_member_of: field8,
             query_email_aliases: field9,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field10,
@@ -89873,7 +89873,7 @@ impl Default for SqlDirectory {
             query_member_of: Some("SELECT member_of FROM group_members WHERE name = $1".to_string()),
             query_email_aliases: Some("SELECT address FROM emails WHERE name = $1".to_string()),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -89924,7 +89924,7 @@ impl IntoValue for SqlDirectory {
             self.query_email_aliases.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -89972,7 +89972,7 @@ impl RegistryJsonPropertyPatch for SqlDirectory {
                 .query_email_aliases
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -90344,7 +90344,7 @@ impl ObjectImpl for StoreLookup {
         i.unique_global(Property::Namespace, &self.namespace);
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -90644,7 +90644,7 @@ impl ObjectImpl for SymmetricKey {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -90797,7 +90797,7 @@ impl ObjectImpl for SystemSettings {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let value = &self.tenant_trusted_destinations;
@@ -90860,7 +90860,7 @@ impl Pickle for SystemSettings {
         self.services.pickle(out);
         self.provider_info.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         self.tenant_trusted_destinations.pickle(out);
@@ -90993,7 +90993,7 @@ impl Pickle for SystemSettings {
         };
         let field9: bool = if block.has(9) { block.flag(2) } else { false };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field10: Map<String> = if block.has(10) {
@@ -91020,7 +91020,7 @@ impl Pickle for SystemSettings {
             provider_info: field8,
             include_secrets: field9,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenant_trusted_destinations: field10,
@@ -91039,7 +91039,7 @@ impl Default for SystemSettings {
             max_buffered_memory: Default::default(),
             proxy_trusted_networks: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenant_trusted_destinations: Default::default(),
@@ -91144,7 +91144,7 @@ impl IntoValue for SystemSettings {
             self.proxy_trusted_networks.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -91189,7 +91189,7 @@ impl RegistryJsonPropertyPatch for SystemSettings {
                 .proxy_trusted_networks
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::TenantTrustedDestinations) => self
@@ -91223,7 +91223,7 @@ impl ObjectImpl for Task {
             Task::DmarcReport(inner) => inner.validate(errors),
             Task::TlsReport(inner) => inner.validate(errors),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(inner) => inner.validate(errors),
@@ -91231,7 +91231,7 @@ impl ObjectImpl for Task {
             Task::DestroyAccount(inner) => inner.validate(errors),
             Task::AccountMaintenance(inner) => inner.validate(errors),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(inner) => inner.validate(errors),
@@ -91273,7 +91273,7 @@ impl ObjectImpl for Task {
                 object.index(i);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(object) => {
@@ -91287,7 +91287,7 @@ impl ObjectImpl for Task {
                 object.index(i);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(object) => {
@@ -91361,7 +91361,7 @@ impl Pickle for Task {
                 inner.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(inner) => {
@@ -91378,7 +91378,7 @@ impl Pickle for Task {
                 inner.pickle(out);
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(inner) => {
@@ -91453,7 +91453,7 @@ impl Pickle for Task {
             4 => Pickle::unpickle(stream).map(Task::DmarcReport),
             5 => Pickle::unpickle(stream).map(Task::TlsReport),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             6 => Pickle::unpickle(stream).map(Task::RestoreArchivedItem),
@@ -91461,7 +91461,7 @@ impl Pickle for Task {
             7 => Pickle::unpickle(stream).map(Task::DestroyAccount),
             8 => Pickle::unpickle(stream).map(Task::AccountMaintenance),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             9 => Pickle::unpickle(stream).map(Task::TenantMaintenance),
@@ -91535,7 +91535,7 @@ impl IntoValue for Task {
                 obj
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(obj) => {
@@ -91561,7 +91561,7 @@ impl IntoValue for Task {
                 obj
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(obj) => {
@@ -91690,7 +91690,7 @@ impl RegistryJsonPatch for Task {
                 TaskType::DmarcReport => *self = Task::DmarcReport(Default::default()),
                 TaskType::TlsReport => *self = Task::TlsReport(Default::default()),
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 TaskType::RestoreArchivedItem => {
@@ -91702,7 +91702,7 @@ impl RegistryJsonPatch for Task {
                     *self = Task::AccountMaintenance(Default::default())
                 }
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 TaskType::TenantMaintenance => *self = Task::TenantMaintenance(Default::default()),
@@ -91736,7 +91736,7 @@ impl RegistryJsonPatch for Task {
             Task::DmarcReport(inner) => inner.patch(pointer, value),
             Task::TlsReport(inner) => inner.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(inner) => inner.patch(pointer, value),
@@ -91744,7 +91744,7 @@ impl RegistryJsonPatch for Task {
             Task::DestroyAccount(inner) => inner.patch(pointer, value),
             Task::AccountMaintenance(inner) => inner.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(inner) => inner.patch(pointer, value),
@@ -91776,7 +91776,7 @@ impl Task {
             Task::DmarcReport(_) => TaskType::DmarcReport,
             Task::TlsReport(_) => TaskType::TlsReport,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::RestoreArchivedItem(_) => TaskType::RestoreArchivedItem,
@@ -91784,7 +91784,7 @@ impl Task {
             Task::DestroyAccount(_) => TaskType::DestroyAccount,
             Task::AccountMaintenance(_) => TaskType::AccountMaintenance,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Task::TenantMaintenance(_) => TaskType::TenantMaintenance,
@@ -94042,7 +94042,7 @@ impl RegistryJsonPropertyPatch for TaskReportWindow {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl TaskRestoreArchivedItem {
@@ -95228,7 +95228,7 @@ impl RegistryJsonPropertyPatch for TaskStoreMaintenance {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl TaskTenantMaintenance {
@@ -95424,7 +95424,7 @@ impl RegistryJsonPropertyPatch for TaskTlsReport {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for Tenant {
@@ -95632,7 +95632,7 @@ impl TlsClientAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -95734,7 +95734,7 @@ impl TlsClientAuthRequired {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -95832,7 +95832,7 @@ impl TlsClientSettings {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -95940,7 +95940,7 @@ impl TlsClientSettingsCustom {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -96102,7 +96102,7 @@ impl ObjectImpl for TlsExternalReport {
             errors.push(ValidationError::invalid(Property::ExpiresAt, value));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -96117,7 +96117,7 @@ impl ObjectImpl for TlsExternalReport {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -96130,7 +96130,7 @@ impl Pickle for TlsExternalReport {
         #[cfg_attr(not(feature = "enterprise"), allow(unused_mut))]
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -96145,7 +96145,7 @@ impl Pickle for TlsExternalReport {
         self.received_at.pickle(out);
         self.expires_at.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -96191,7 +96191,7 @@ impl Pickle for TlsExternalReport {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -96213,7 +96213,7 @@ impl Pickle for TlsExternalReport {
             received_at: field4,
             expires_at: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -96232,7 +96232,7 @@ impl Default for TlsExternalReport {
             received_at: Default::default(),
             expires_at: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -96255,7 +96255,7 @@ impl IntoValue for TlsExternalReport {
         map.insert_unchecked(Property::ReceivedAt, self.received_at.into_value_with(opts));
         map.insert_unchecked(Property::ExpiresAt, self.expires_at.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -96285,7 +96285,7 @@ impl RegistryJsonPropertyPatch for TlsExternalReport {
             Some(Property::ReceivedAt) => self.received_at.patch(pointer, value),
             Some(Property::ExpiresAt) => self.expires_at.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -97358,7 +97358,7 @@ impl RegistryJsonPropertyPatch for TlsReportSettings {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for Trace {
@@ -98471,7 +98471,7 @@ impl ObjectImpl for Tracer {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -98903,7 +98903,7 @@ impl TracerOtelGrpc {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -99129,7 +99129,7 @@ impl TracerOtelHttp {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -99457,7 +99457,7 @@ impl RegistryJsonPropertyPatch for TracerStdout {
 }
 
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 impl ObjectImpl for TracingStore {
@@ -99838,7 +99838,7 @@ impl UserAccount {
             }
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -99856,7 +99856,7 @@ impl UserAccount {
             value.validate(errors);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -99896,7 +99896,7 @@ impl UserAccount {
             i.search(Property::MemberGroupIds, value);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -99910,7 +99910,7 @@ impl UserAccount {
             item.index(i);
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -99928,7 +99928,7 @@ impl Pickle for UserAccount {
     fn pickle(&self, out: &mut Vec<u8>) {
         let mut bitmap = 0u64;
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -99952,7 +99952,7 @@ impl Pickle for UserAccount {
         self.created_at.pickle(out);
         self.member_group_ids.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -99964,7 +99964,7 @@ impl Pickle for UserAccount {
         self.quotas.pickle(out);
         self.aliases.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.external_id {
@@ -100010,7 +100010,7 @@ impl Pickle for UserAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field5: Option<Id> = if block.has(5) {
@@ -100044,7 +100044,7 @@ impl Pickle for UserAccount {
             Default::default()
         };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field10: Option<String> = if block.has(10) {
@@ -100093,7 +100093,7 @@ impl Pickle for UserAccount {
             created_at: field3,
             member_group_ids: field4,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field5,
@@ -100103,7 +100103,7 @@ impl Pickle for UserAccount {
             quotas: field8,
             aliases: field9,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: field10,
@@ -100125,7 +100125,7 @@ impl Default for UserAccount {
             created_at: Default::default(),
             member_group_ids: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -100135,7 +100135,7 @@ impl Default for UserAccount {
             quotas: Default::default(),
             aliases: Default::default(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             external_id: Default::default(),
@@ -100167,7 +100167,7 @@ impl IntoValue for UserAccount {
             self.member_group_ids.into_value_with(opts),
         );
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -100183,7 +100183,7 @@ impl IntoValue for UserAccount {
         map.insert_unchecked(Property::Quotas, self.quotas.into_value_with(opts));
         map.insert_unchecked(Property::Aliases, self.aliases.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(Property::ExternalId, self.external_id.into_value_with(opts));
@@ -100219,7 +100219,7 @@ impl RegistryJsonPropertyPatch for UserAccount {
             Some(Property::CreatedAt) => pointer.assert_server_set(),
             Some(Property::MemberGroupIds) => self.member_group_ids.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -100232,7 +100232,7 @@ impl RegistryJsonPropertyPatch for UserAccount {
             Some(Property::UsedDiskQuota) => pointer.assert_server_set(),
             Some(Property::Aliases) => self.aliases.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::ExternalId) => self.external_id.patch(pointer, value),
@@ -100370,7 +100370,7 @@ impl VideoGaleneKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -100479,7 +100479,7 @@ impl VideoGalenePrivateKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -100588,7 +100588,7 @@ impl VideoGaleneSharedKey {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -100689,7 +100689,7 @@ impl VideoJitsiAuth {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -100801,7 +100801,7 @@ impl VideoJitsiToken {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -100943,7 +100943,7 @@ impl VideoMiroTalkHostUser {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -101034,7 +101034,7 @@ impl VideoMiroTalkPresenter {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -101172,7 +101172,7 @@ impl ObjectImpl for VideoProvider {
         }
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -101373,7 +101373,7 @@ impl VideoProviderBigBlueButton {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -101403,7 +101403,7 @@ impl VideoProviderBigBlueButton {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -101414,7 +101414,7 @@ impl VideoProviderBigBlueButton {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -101442,7 +101442,7 @@ impl Pickle for VideoProviderBigBlueButton {
             bitmap |= 1 << 3;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -101462,7 +101462,7 @@ impl Pickle for VideoProviderBigBlueButton {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -101516,7 +101516,7 @@ impl Pickle for VideoProviderBigBlueButton {
         };
         let field8: bool = if block.has(8) { block.flag(3) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field9: Option<Id> = if block.has(9) {
@@ -101555,7 +101555,7 @@ impl Pickle for VideoProviderBigBlueButton {
             description: field7,
             enable: field8,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field9,
@@ -101579,7 +101579,7 @@ impl Default for VideoProviderBigBlueButton {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -101628,7 +101628,7 @@ impl IntoValue for VideoProviderBigBlueButton {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -101666,7 +101666,7 @@ impl RegistryJsonPropertyPatch for VideoProviderBigBlueButton {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -101705,7 +101705,7 @@ impl VideoProviderGalene {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -101735,7 +101735,7 @@ impl VideoProviderGalene {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -101746,7 +101746,7 @@ impl VideoProviderGalene {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -101766,7 +101766,7 @@ impl Pickle for VideoProviderGalene {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -101784,7 +101784,7 @@ impl Pickle for VideoProviderGalene {
         self.valid_after.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -101833,7 +101833,7 @@ impl Pickle for VideoProviderGalene {
         };
         let field7: bool = if block.has(7) { block.flag(1) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<Id> = if block.has(8) {
@@ -101871,7 +101871,7 @@ impl Pickle for VideoProviderGalene {
             description: field6,
             enable: field7,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field8,
@@ -101894,7 +101894,7 @@ impl Default for VideoProviderGalene {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -101930,7 +101930,7 @@ impl IntoValue for VideoProviderGalene {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -101970,7 +101970,7 @@ impl RegistryJsonPropertyPatch for VideoProviderGalene {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -102005,7 +102005,7 @@ impl VideoProviderJitsi {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102035,7 +102035,7 @@ impl VideoProviderJitsi {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -102046,7 +102046,7 @@ impl VideoProviderJitsi {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -102063,7 +102063,7 @@ impl Pickle for VideoProviderJitsi {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -102078,7 +102078,7 @@ impl Pickle for VideoProviderJitsi {
         self.auth.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102111,7 +102111,7 @@ impl Pickle for VideoProviderJitsi {
         };
         let field3: bool = if block.has(3) { block.flag(0) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field4: Option<Id> = if block.has(4) {
@@ -102145,7 +102145,7 @@ impl Pickle for VideoProviderJitsi {
             description: field2,
             enable: field3,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field4,
@@ -102164,7 +102164,7 @@ impl Default for VideoProviderJitsi {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -102190,7 +102190,7 @@ impl IntoValue for VideoProviderJitsi {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -102223,7 +102223,7 @@ impl RegistryJsonPropertyPatch for VideoProviderJitsi {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -102260,7 +102260,7 @@ impl VideoProviderMiroTalk {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102290,7 +102290,7 @@ impl VideoProviderMiroTalk {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -102301,7 +102301,7 @@ impl VideoProviderMiroTalk {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -102324,7 +102324,7 @@ impl Pickle for VideoProviderMiroTalk {
             bitmap |= 1 << 1;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -102340,7 +102340,7 @@ impl Pickle for VideoProviderMiroTalk {
         self.presenter.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102379,7 +102379,7 @@ impl Pickle for VideoProviderMiroTalk {
         };
         let field5: bool = if block.has(5) { block.flag(1) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field6: Option<Id> = if block.has(6) {
@@ -102415,7 +102415,7 @@ impl Pickle for VideoProviderMiroTalk {
             description: field4,
             enable: field5,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field6,
@@ -102436,7 +102436,7 @@ impl Default for VideoProviderMiroTalk {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -102467,7 +102467,7 @@ impl IntoValue for VideoProviderMiroTalk {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -102502,7 +102502,7 @@ impl RegistryJsonPropertyPatch for VideoProviderMiroTalk {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -102545,7 +102545,7 @@ impl VideoProviderOpenVidu {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102575,7 +102575,7 @@ impl VideoProviderOpenVidu {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -102586,7 +102586,7 @@ impl VideoProviderOpenVidu {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -102617,7 +102617,7 @@ impl Pickle for VideoProviderOpenVidu {
             bitmap |= 1 << 4;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -102635,7 +102635,7 @@ impl Pickle for VideoProviderOpenVidu {
         }
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102680,7 +102680,7 @@ impl Pickle for VideoProviderOpenVidu {
         };
         let field7: bool = if block.has(7) { block.flag(4) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field8: Option<Id> = if block.has(8) {
@@ -102718,7 +102718,7 @@ impl Pickle for VideoProviderOpenVidu {
             description: field6,
             enable: field7,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field8,
@@ -102741,7 +102741,7 @@ impl Default for VideoProviderOpenVidu {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -102780,7 +102780,7 @@ impl IntoValue for VideoProviderOpenVidu {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -102817,7 +102817,7 @@ impl RegistryJsonPropertyPatch for VideoProviderOpenVidu {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -102850,7 +102850,7 @@ impl VideoProviderUrlTemplate {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102880,7 +102880,7 @@ impl VideoProviderUrlTemplate {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -102899,7 +102899,7 @@ impl Pickle for VideoProviderUrlTemplate {
             bitmap |= 1 << 0;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -102913,7 +102913,7 @@ impl Pickle for VideoProviderUrlTemplate {
         self.template.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -102941,7 +102941,7 @@ impl Pickle for VideoProviderUrlTemplate {
         };
         let field2: bool = if block.has(2) { block.flag(0) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field3: Option<Id> = if block.has(3) {
@@ -102974,7 +102974,7 @@ impl Pickle for VideoProviderUrlTemplate {
             description: field1,
             enable: field2,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field3,
@@ -102992,7 +102992,7 @@ impl Default for VideoProviderUrlTemplate {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -103017,7 +103017,7 @@ impl IntoValue for VideoProviderUrlTemplate {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -103049,7 +103049,7 @@ impl RegistryJsonPropertyPatch for VideoProviderUrlTemplate {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -103101,7 +103101,7 @@ impl VideoProviderZoom {
             errors.push(ValidationError::required(Property::Description));
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -103131,7 +103131,7 @@ impl VideoProviderZoom {
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn index<'x>(&'x self, i: &mut IndexBuilder<'x>) {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         i.foreign_key(ObjectType::Tenant, self.member_tenant_id, None);
@@ -103142,7 +103142,7 @@ impl VideoProviderZoom {
         // SPDX-SnippetEnd
     }
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {
@@ -103167,7 +103167,7 @@ impl Pickle for VideoProviderZoom {
             bitmap |= 1 << 2;
         }
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.member_tenant_id.is_some() {
@@ -103189,7 +103189,7 @@ impl Pickle for VideoProviderZoom {
         self.token_url.pickle(out);
         self.description.pickle(out);
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if let Some(value) = &self.member_tenant_id {
@@ -103252,7 +103252,7 @@ impl Pickle for VideoProviderZoom {
         };
         let field9: bool = if block.has(9) { block.flag(2) } else { true };
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let field10: Option<Id> = if block.has(10) {
@@ -103292,7 +103292,7 @@ impl Pickle for VideoProviderZoom {
             description: field8,
             enable: field9,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: field10,
@@ -103317,7 +103317,7 @@ impl Default for VideoProviderZoom {
             description: Default::default(),
             enable: true,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id: Default::default(),
@@ -103358,7 +103358,7 @@ impl IntoValue for VideoProviderZoom {
         );
         map.insert_unchecked(Property::Enable, self.enable.into_value_with(opts));
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         map.insert_unchecked(
@@ -103405,7 +103405,7 @@ impl RegistryJsonPropertyPatch for VideoProviderZoom {
                 .patch(pointer.with_validators(&[StringValidator::Trim]), value),
             Some(Property::Enable) => self.enable.patch(pointer, value),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             Some(Property::MemberTenantId) => self
@@ -103591,7 +103591,7 @@ impl ObjectImpl for WebHook {
     fn index<'x>(&'x self, _: &mut IndexBuilder<'x>) {}
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     fn validate_inline_secrets(&self, errors: &mut Vec<ValidationError>) {

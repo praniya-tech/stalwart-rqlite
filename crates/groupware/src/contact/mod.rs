@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -94,6 +94,36 @@ impl AddressBook {
         };
 
         &mut self.preferences[idx]
+    }
+
+    pub fn personal_preferences(&self, account_id: u32) -> Option<&AddressBookPreferences> {
+        self.preferences.iter().find(|p| p.account_id == account_id)
+    }
+
+    pub fn inherit_owner_preferences(&mut self, account_id: u32, personal_id: u32) {
+        if account_id == personal_id || self.personal_preferences(personal_id).is_some() {
+            return;
+        }
+        let Some(owner) = self.personal_preferences(account_id).cloned() else {
+            return;
+        };
+        self.preferences.push(AddressBookPreferences {
+            account_id: personal_id,
+            ..owner
+        });
+    }
+
+    pub fn sync_owner_preferences(&mut self, account_id: u32, personal_id: u32) {
+        if account_id == personal_id {
+            return;
+        }
+        let Some(member) = self.personal_preferences(personal_id).cloned() else {
+            return;
+        };
+        *self.preferences_mut(account_id) = AddressBookPreferences {
+            account_id,
+            ..member
+        };
     }
 }
 
